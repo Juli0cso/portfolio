@@ -467,7 +467,7 @@ export function Certificates() {
         )}
         <span>CERT::{certificate.index}</span>
       </div>
-      <div className="certificate-card__copy"><div className="certificate-card__meta"><span>// {certificate.date}</span><b>[ VERIFIED_COURSE ]</b></div><small>{certificate.issuer}</small><h3>{certificate.title}</h3><i /><p>{certificate.description}</p><div className="tags">{certificate.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+      <div className="certificate-card__copy"><div className="certificate-card__meta"><span>// {certificate.date}</span><b>[ VERIFIED_COURSE ]</b></div><small>{certificate.issuer}</small><h3>{certificate.title}</h3><i /><p>{certificate.description}</p><div className="tags">{certificate.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{certificate.credential && <a className="certificate-card__verify" href={certificate.credential} target="_blank" rel="noreferrer">VERIFICAR CREDENCIAL ↗</a>}</div>
       <span className="certificate-card__corner certificate-card__corner--tl" /><span className="certificate-card__corner certificate-card__corner--br" />
     </article></Reveal>
     <div className="certificate-controls"><div>{certificates.map((item, index) => <button className={active === index ? 'active' : ''} aria-label={`Abrir certificado ${item.title}`} onClick={() => { setDirection(index > active ? 1 : -1); setActive(index) }} key={item.title} />)}</div><span>{String(active + 1).padStart(2, '00')} / {String(certificates.length).padStart(2, '00')}</span><div><button aria-label="Certificado anterior" onClick={() => move(-1)}>←</button><button aria-label="Próximo certificado" onClick={() => move(1)}>→</button></div></div>

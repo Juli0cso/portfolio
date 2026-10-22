@@ -83,6 +83,16 @@ export const projects: Project[] = [
 export const certificates = [
   {
     index: '01',
+    title: 'AWS Academy Cloud Foundations',
+    issuer: 'AWS Academy · Amazon Web Services',
+    date: '10/2026',
+    image: '/certs/aws_cloud_foundations_cert.png',
+    description: 'Formação de 20 horas nos fundamentos da computação em nuvem na AWS: infraestrutura global, serviços essenciais de computação (EC2, Lambda), armazenamento (S3), redes (VPC), bancos de dados (RDS, DynamoDB), segurança e IAM, escalabilidade com Auto Scaling e Load Balancing, modelo de preços e o AWS Well-Architected Framework.',
+    tags: ['AWS', 'CLOUD', 'INFRAESTRUTURA'],
+    credential: 'https://www.credly.com/go/eZ01ahyb',
+  },
+  {
+    index: '02',
     title: 'Agentes de IA com n8n',
     issuer: 'Rocketseat',
     date: '07/2026',
@@ -91,7 +101,7 @@ export const certificates = [
     tags: ['IA', 'N8N', 'AUTOMAÇÃO'],
   },
   {
-    index: '02',
+    index: '03',
     title: 'Introdução à IoT e à Transformação Digital',
     issuer: 'Cisco Networking Academy',
     date: '06/2026',
@@ -100,7 +110,7 @@ export const certificates = [
     tags: ['IOT', 'TRANSFORMAÇÃO DIGITAL', 'CISCO'],
   },
   {
-    index: '03',
+    index: '04',
     title: 'Fundamentos da Programação Web',
     issuer: 'Rocketseat',
     date: '05/2026',
@@ -109,7 +119,7 @@ export const certificates = [
     tags: ['WEB', 'FRONTEND', 'BACKEND'],
   },
   {
-    index: '04',
+    index: '05',
     title: 'Lógica de Programação',
     issuer: 'Rocketseat',
     date: '05/2026',
@@ -120,7 +130,7 @@ export const certificates = [
   // Os dois da ALFFA fecham a lista: são os mais antigos e os únicos sem
   // digitalização, então entram com capa desenhada em vez de foto.
   {
-    index: '05',
+    index: '06',
     title: 'Pacote Office Avançado',
     issuer: 'Cursos ALFFA',
     date: '2021 — 2022',
@@ -129,7 +139,7 @@ export const certificates = [
     tags: ['OFFICE', 'PRODUTIVIDADE', 'FERRAMENTAS'],
   },
   {
-    index: '06',
+    index: '07',
     title: 'Informática Avançada',
     issuer: 'Cursos ALFFA',
     date: '2021 — 2022',
