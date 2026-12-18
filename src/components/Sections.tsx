@@ -458,7 +458,7 @@ export function Experience() {
   /* Zoom ligado à rolagem: a foto começa ampliada e assenta enquanto a seção
      passa pela tela. A mola tira o tremido da roda do mouse. */
   const { scrollYProgress } = useScroll({ target: portrait, offset: ['start end', 'end start'] })
-  const zoom = useSpring(useTransform(scrollYProgress, [0, .55], [1.12, 1]), { stiffness: 120, damping: 30 })
+  const zoom = useSpring(useTransform(scrollYProgress, [0, .5], [1.14, 1.02]), { stiffness: 120, damping: 30 })
 
   return <section id="experience" className="section shell"><SectionHeading index="03" eyebrow="EXPERIENCE" title="EXPERIÊNCIA" description="Estágios em ordem do mais recente, com o que eu entreguei em cada um." />
     <div className="journey">
@@ -466,8 +466,8 @@ export function Experience() {
         initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
         viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1, ease: [.16, 1, .3, 1] }}>
         <picture>
-          <source type="image/webp" srcSet="/images/julio-expojud-640.webp 640w, /images/julio-expojud-1100.webp 1100w" sizes="(max-width: 900px) 90vw, 40vw" />
-          <motion.img style={{ scale: zoom }} src="/images/julio-expojud-1100.jpg" srcSet="/images/julio-expojud-640.jpg 640w, /images/julio-expojud-1100.jpg 1100w" sizes="(max-width: 900px) 90vw, 40vw" width={1100} height={1956} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
+          <source type="image/webp" srcSet="/images/julio-expojud-560.webp 560w, /images/julio-expojud-960.webp 960w" sizes="(max-width: 560px) 90vw, 420px" />
+          <motion.img style={{ scale: zoom }} src="/images/julio-expojud-960.jpg" srcSet="/images/julio-expojud-560.jpg 560w, /images/julio-expojud-960.jpg 960w" sizes="(max-width: 560px) 90vw, 420px" width={960} height={1715} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
         </picture>
         <span className="journey__tag journey__tag--top">JC.DEV // BSB</span>
         <span className="journey__tag journey__tag--bottom">EXPOJUD 2026</span>
