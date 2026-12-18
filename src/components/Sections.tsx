@@ -408,6 +408,9 @@ export function Projects() {
         ? <LivePreview src={project.link} title={project.title} onOpen={() => setFullscreen(true)} />
         : project.gallery?.length ? <ProjectGallery images={project.gallery} key={project.title} /> : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
         {/* Sem site ao vivo, o código passa a ser a ação principal do card. */}
+        {project.link && <a className="project__visit" href={project.link} target="_blank" rel="noopener noreferrer" data-cursor-text="ABRIR">
+          <i aria-hidden="true" /><span>ACESSAR O SITE NO AR</span><small>{project.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small><b aria-hidden="true">↗</b>
+        </a>}
         {(project.link || project.codeSnippets?.length || project.extraLinks?.length) && <div className="project__live">
           {project.link && <button className="project__live-cta" onClick={() => setFullscreen(true)} data-cursor-text="FULL">{project.linkLabel ?? 'TELA CHEIA'} <b>⤢</b></button>}
           {project.codeSnippets?.length ? <button className={project.link ? 'project__live-alt' : 'project__live-cta'} onClick={() => setShowCode(true)} data-cursor-text="CODE">{project.link ? 'CÓDIGO' : 'VER CÓDIGO'} <b>{'{ }'}</b></button> : null}
