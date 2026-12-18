@@ -1,6 +1,8 @@
 /* Eventos ficam como dados, fora do JSX: o próximo evento entra aqui sem mexer
    em layout. Só fatos confirmados; ver profile_truth.md. */
 
+export type LumeScreen = Omit<EventPhoto, 'caption'> & { label: string }
+
 export type EventPhoto = {
   /** Nome-base em /public/images/expojud: gera -800.webp, -1600.webp e -1600.jpg. */
   base: string
@@ -23,7 +25,7 @@ export type PortfolioEvent = {
   stats: { value: string; label: string; count?: number; prefix?: string; suffix?: string }[]
   hero: EventPhoto
   photos: EventPhoto[]
-  product: { name: string; description: string; tags: string[]; contributions: { title: string; text: string }[]; modules: EventModule[] }
+  product: { name: string; description: string; tags: string[]; screens: LumeScreen[]; modules: EventModule[] }
   companies: string[]
 }
 
@@ -69,16 +71,18 @@ export const expojud: PortfolioEvent = {
   ],
   product: {
     name: 'Lume',
-    description: 'Plataforma web de IA jurídica da Defensoria Pública do DF, feita para apoiar os defensores públicos.',
+    description: 'Plataforma web de IA jurídica da Defensoria Pública do DF. Reúne numa só central a criação de minutas, a conversa com a IA sobre cada processo e o apoio às audiências de custódia, com resumos e transcrições feitos em segundo plano.',
     tags: ['IA GENERATIVA', 'LLM', 'APIS REST', 'PLATAFORMA WEB'],
-    contributions: [
-      { title: 'Resumo de processos em fila', text: 'Os processos entram numa fila e cada um recebe um resumo gerado por IA, sem o defensor precisar esperar na tela.' },
-      { title: 'Integrações com APIs', text: 'Conexões que trazem os dados do processo, como partes e movimentações, até a IA.' },
+    /* Telas reais com usuário, nomes e números de processo trocados por dados fictícios. */
+    screens: [
+      { label: 'Início', base: '/images/lume/lume-inicio', width: 1917, height: 913, alt: 'Tela inicial do Lume com os módulos Minuta, Chat Processos e Custódia e a lista de tarefas concluídas' },
+      { label: 'Minuta', base: '/images/lume/lume-minuta', width: 1918, height: 909, alt: 'Área de trabalho Minuta do Lume, com a lista de conversas e o botão de nova conversa' },
+      { label: 'Custódia', base: '/images/lume/lume-custodia', width: 1917, height: 910, alt: 'Área de trabalho Custódia do Lume, que transcreve automaticamente as oitivas do processo' },
     ],
     modules: [
-      { name: 'Minuta', icon: '✎', description: 'Apoio na elaboração de documentos.' },
+      { name: 'Minuta', icon: '✎', description: 'Conversa livre com a IA, com documentos de contexto, para gerar minutas com ou sem jurisprudência.' },
       { name: 'Chat Processos', icon: '⌕', description: 'Conversa com a IA no contexto do processo: resumo, partes e movimentações.' },
-      { name: 'Custódia', icon: '⚖', description: 'Apoio às audiências de custódia.' },
+      { name: 'Custódia', icon: '⚖', description: 'Ao abrir a conversa, o Lume transcreve sozinho as oitivas do processo para preparar a audiência.' },
     ],
   },
   companies: ['Microsoft', 'Lenovo', 'Oracle', 'Huawei', 'Red Hat'],

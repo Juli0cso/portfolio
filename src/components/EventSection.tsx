@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import type { EventPhoto, PortfolioEvent } from '../data/events'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import type { EventPhoto, LumeScreen, PortfolioEvent } from '../data/events'
 import { SectionHeading } from './Layout'
 import { CountUp } from './Effects'
 
@@ -9,7 +9,7 @@ const EASE = [0.22, 1, 0.36, 1] as const
 /* ─── Foto responsiva ────────────────────────────────────────────────────────
    WebP em duas larguras com JPG de reserva. width/height explícitos reservam o
    espaço antes do download (zero layout shift); o recorte visual vem do CSS. */
-function Picture({ photo, sizes, eager = false, className = '' }: { photo: EventPhoto; sizes: string; eager?: boolean; className?: string }) {
+function Picture({ photo, sizes, eager = false, className = '' }: { photo: Omit<EventPhoto, 'caption'>; sizes: string; eager?: boolean; className?: string }) {
   return <picture className={className}>
     <source type="image/webp" srcSet={`${photo.base}-800.webp 800w, ${photo.base}-1600.webp 1600w`} sizes={sizes} />
     <img
@@ -70,6 +70,25 @@ function Lightbox({ photos, index, onClose, onMove }: { photos: EventPhoto[]; in
 /* ─── Seção ──────────────────────────────────────────────────────────────── */
 /* "Red Hat" -> "redhat": nome do arquivo em public/images/logos. */
 const logoSlug = (company: string) => company.toLowerCase().replace(/[^a-z0-9]/g, '')
+
+/* Janela do app com abas: troca a tela com um crossfade curto. */
+function LumeScreens({ screens }: { screens: LumeScreen[] }) {
+  const [active, setActive] = useState(0)
+  return <motion.figure className="lume__screens" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: .6, ease: [.16, 1, .3, 1] }}>
+    <div className="lume__window-bar" role="tablist" aria-label="Telas do Lume">
+      <span className="lume__dots" aria-hidden="true"><i /><i /><i /></span>
+      {screens.map((screen, i) => <button key={screen.label} role="tab" aria-selected={active === i} className={active === i ? 'active' : ''} onClick={() => setActive(i)}>{screen.label}</button>)}
+    </div>
+    <div className="lume__screen">
+      <AnimatePresence initial={false}>
+        <motion.div key={screens[active].base} className="lume__screen-layer" initial={{ opacity: 0, scale: 1.01 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .35, ease: [.23, 1, .32, 1] }}>
+          <Picture photo={screens[active]} sizes="(max-width: 900px) 100vw, 1100px" />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+    <figcaption>Telas reais do Lume. Usuário, nomes e números de processo foram trocados por dados fictícios.</figcaption>
+  </motion.figure>
+}
 
 export function EventSection({ event, index }: { event: PortfolioEvent; index: string }) {
   const reduce = useReducedMotion()
@@ -145,14 +164,8 @@ export function EventSection({ event, index }: { event: PortfolioEvent; index: s
           <p>{event.product.description}</p>
           <div className="tags lume__tags">{event.product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
-        <motion.aside className="lume__mine" {...enter(.12)}>
-          <span className="lume__mine-label"><i aria-hidden="true" />MINHA PARTE</span>
-          <ol>{event.product.contributions.map((item, i) => <li key={item.title}>
-            <b>{String(i + 1).padStart(2, '0')}</b>
-            <div><strong>{item.title}</strong><p>{item.text}</p></div>
-          </li>)}</ol>
-        </motion.aside>
       </header>
+      <LumeScreens screens={event.product.screens} />
       <span className="lume__modules-label">MÓDULOS DA PLATAFORMA</span>
       <ul className="lume__modules">
         {event.product.modules.map((module, i) => <motion.li key={module.name} {...enter(.08 + i * .06)}>
