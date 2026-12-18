@@ -454,87 +454,42 @@ export function Certificates() {
 }
 
 export function Experience() {
-  const modelRef = useRef<any>(null)
-
-  useEffect(() => {
-    const model = modelRef.current
-    if (!model || customElements.get('model-viewer')) return
-
-    const loadModelViewer = () => {
-      if (customElements.get('model-viewer') || document.querySelector('[data-model-viewer-loader]')) return
-      const script = document.createElement('script')
-      script.type = 'module'
-      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
-      script.dataset.modelViewerLoader = 'true'
-      document.head.appendChild(script)
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      loadModelViewer()
-      observer.disconnect()
-    }, { rootMargin: '1000px' })
-
-    observer.observe(model)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const model = modelRef.current
-    if (!model) return
-
-    // Removed allowMotion matchMedia to ensure it always tracks on desktop/mouse move.
-
-    let frame = 0
-    let visible = false
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-    }, { rootMargin: '150px' })
-    observer.observe(model)
-
-    const move = (e: MouseEvent) => {
-      if (!visible) return
-      const { clientX, clientY } = e
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        if (!modelRef.current || !customElements.get('model-viewer')) return
-        const x = (clientX / window.innerWidth - 0.5) * 2
-        const y = (clientY / window.innerHeight - 0.5) * 2
-        const theta = x * -12
-        const phi = 90 + y * 10
-        modelRef.current.cameraOrbit = `${theta}deg ${phi}deg auto`
-      })
-    }
-    window.addEventListener('mousemove', move, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('mousemove', move)
-    }
-  }, [])
+  const portrait = useRef<HTMLDivElement>(null)
+  /* Zoom ligado à rolagem: a foto começa ampliada e assenta enquanto a seção
+     passa pela tela. A mola tira o tremido da roda do mouse. */
+  const { scrollYProgress } = useScroll({ target: portrait, offset: ['start end', 'end start'] })
+  const zoom = useSpring(useTransform(scrollYProgress, [0, .55], [1.12, 1]), { stiffness: 120, damping: 30 })
 
   return <section id="experience" className="section shell"><SectionHeading index="03" eyebrow="EXPERIENCE" title="EXPERIÊNCIA" description="Estágios em ordem do mais recente, com o que eu entreguei em cada um." />
-    <Reveal className="journey" delay={.1}>
-      <div className="journey__portrait" style={{ background: 'transparent' }} data-cursor-text="JÚLIO">
-        <model-viewer 
-          ref={modelRef}
-          src="/gordao-low-depth-portrait.glb" 
-          alt="3D Portrait of Júlio César" 
-          loading="lazy"
-          disable-zoom
-          disable-pan
-          interaction-prompt="none"
-          orientation="180deg 0deg 0deg"
-          style={{ width: '100%', height: '100%', minHeight: '300px', backgroundColor: 'transparent' }}
-        ></model-viewer>
-        <span>gordao-low-depth-portrait.glb</span>
+    <div className="journey">
+      <motion.div ref={portrait} className="journey__frame" data-cursor-text="JÚLIO"
+        initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+        viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1, ease: [.16, 1, .3, 1] }}>
+        <picture>
+          <source type="image/webp" srcSet="/images/julio-expojud-640.webp 640w, /images/julio-expojud-1100.webp 1100w" sizes="(max-width: 900px) 90vw, 40vw" />
+          <motion.img style={{ scale: zoom }} src="/images/julio-expojud-1100.jpg" srcSet="/images/julio-expojud-640.jpg 640w, /images/julio-expojud-1100.jpg 1100w" sizes="(max-width: 900px) 90vw, 40vw" width={1100} height={1956} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
+        </picture>
+        <span className="journey__tag journey__tag--top">JC.DEV // BSB</span>
+        <span className="journey__tag journey__tag--bottom">EXPOJUD 2026</span>
+      </motion.div>
+      <div className="timeline">
+        <span className="timeline__beam" aria-hidden="true" />
+        {experiences.map((experience, index) => (
+          <motion.article key={experience.role} className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone } as React.CSSProperties}
+            initial={{ opacity: 0, filter: 'blur(12px)', x: 60, scale: .98, skewX: 2 }}
+            whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1, skewX: 0 }}
+            viewport={{ once: true, margin: '-12% 0px' }}
+            transition={{ duration: .8, delay: index * .15, ease: [.16, 1, .3, 1] }}>
+            <i className="timeline__node" aria-hidden="true"><em /><em /><b /></i>
+            <time className="timeline__date">{experience.date}</time>
+            <div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div>
+            <h4>{experience.company}</h4>
+            <ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>
+            {experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}
+          </motion.article>
+        ))}
       </div>
-      <div className="timeline">{experiences.map((experience, index) => (
-        <Reveal key={experience.role} delay={index * .12}>
-          <article className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone, '--delay': `${index * 120}ms` } as React.CSSProperties}><i /><time className="timeline__date">{experience.date}</time><div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div><h4>{experience.company}</h4><ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>{experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}</article>
-        </Reveal>
-      ))}</div>
-    </Reveal>
+    </div>
   </section>
 }
 

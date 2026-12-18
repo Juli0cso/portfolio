@@ -879,3 +879,57 @@ button.project__live-cta { cursor: none; }
   .event-hook { width: 100%; font-size: 11px; }
   .status-row > span { padding-inline: 10px; }
 }
+
+/* ===== Experiência: moldura fixa com foto + linha do tempo com feixe ===== */
+.journey { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+.journey__frame { position: sticky; top: 96px; height: min(80vh, 760px); overflow: hidden; background: #000; border: 4px solid var(--accent); box-shadow: 10px 10px 0 rgba(255,255,255,.12); }
+.journey__frame picture { display: block; width: 100%; height: 100%; }
+.journey__frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; filter: grayscale(1); opacity: .92; transform-origin: 50% 40%; transition: filter .7s var(--ease-out), opacity .7s; }
+.journey__frame:hover img { filter: grayscale(0); opacity: 1; }
+.journey__frame::after { content: ""; position: absolute; inset: 0; background: rgba(255,51,51,.08); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.journey__frame:hover::after { opacity: 1; }
+.journey__tag { position: absolute; z-index: 2; padding: 6px 10px; border: 1px solid var(--accent); background: rgba(10,10,10,.85); color: var(--light); font: 500 10px/1 var(--mono); letter-spacing: .12em; }
+.journey__tag--top { top: 16px; right: 16px; }
+.journey__tag--bottom { bottom: 16px; left: 16px; }
+@media (hover: none) { .journey__frame img { filter: none; opacity: 1; } }
+
+.timeline { padding-left: 52px; }
+.timeline::before { left: 29px; top: 8px; background: rgba(255,51,51,.12); }
+.timeline__beam { position: absolute; left: 29px; top: 8px; bottom: 0; width: 1px; overflow: hidden; pointer-events: none; }
+.timeline__beam::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 25%; background: linear-gradient(to bottom, transparent, var(--red), transparent); filter: drop-shadow(0 0 4px var(--red)); animation: timeline-travel 4s linear infinite; }
+@keyframes timeline-travel { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
+.timeline-item { will-change: transform, filter; }
+.timeline-item > i.timeline__node { position: absolute; left: -31px; top: 4px; width: 16px; height: 16px; display: grid; place-items: center; background: none; border: 0; box-shadow: none; }
+.timeline__node em { position: absolute; background: rgba(255,51,51,.4); }
+.timeline__node em:first-child { width: 100%; height: 1px; }
+.timeline__node em:nth-child(2) { width: 1px; height: 100%; }
+.timeline__node b { position: relative; width: 8px; height: 8px; background: var(--primary); border: 1px solid var(--tone); animation: node-pulse 2s ease-in-out infinite; }
+.timeline-item--current .timeline__node b { background: var(--red); border-color: var(--red); }
+.timeline-item--current > i.timeline__node::after { inset: -2px; }
+@keyframes node-pulse { 0%, 100% { transform: scale(1); opacity: .6; } 50% { transform: scale(1.25); opacity: 1; } }
+
+@media (max-width: 900px) {
+  .journey { grid-template-columns: 1fr; gap: 36px; }
+  .journey__frame { position: relative; top: auto; height: 560px; max-width: 420px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 560px) {
+  .journey__frame { height: 480px; box-shadow: 6px 6px 0 rgba(255,255,255,.12); }
+  .timeline { padding-left: 40px; }
+  .timeline::before, .timeline__beam { left: 17px; }
+  .timeline-item > i.timeline__node { left: -31px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline__beam::before, .timeline__node b { animation: none; }
+}
+
+/* ===== Empresas da ExpoJud: logo em quadrado com o nome ===== */
+.marquee__group .company-tile { flex-direction: column; justify-content: center; gap: 10px; width: 112px; height: 112px; margin-right: 18px; border: 2px solid var(--border-strong); background: var(--primary); box-shadow: 4px 4px 0 var(--red); transition: transform .18s var(--ease-out), box-shadow .18s var(--ease-out); }
+.marquee__group .company-tile:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--red); }
+.company-tile img { width: 40px; height: 40px; object-fit: contain; }
+.company-tile small { color: var(--light); font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.marquee { padding: 6px 0 10px; }
+@media (max-width: 560px) { .marquee__group .company-tile { width: 92px; height: 92px; margin-right: 12px; } .company-tile img { width: 32px; height: 32px; } }
+
+/* ===== Skills: grade mais larga, menos linhas empilhadas ===== */
+.skill-grid { max-width: 1240px; gap: 16px 18px; }
+.skills { min-height: 560px; }

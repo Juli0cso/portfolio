@@ -70,7 +70,7 @@ export const expojud: PortfolioEvent = {
   product: {
     name: 'Lume',
     description: 'Plataforma web de IA jurídica da Defensoria Pública do DF, feita para apoiar os defensores públicos.',
-    contribution: 'Minha parte: resumo de processos em fila, feito em dupla',
+    contribution: 'Minha parte: resumo de processos em fila',
     modules: [
       { name: 'Minuta', icon: '✎', description: 'Apoio na elaboração de documentos.' },
       { name: 'Chat Processos', icon: '⌕', description: 'Conversa com a IA no contexto do processo: resumo, partes e movimentações.' },

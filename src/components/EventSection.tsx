@@ -68,6 +68,9 @@ function Lightbox({ photos, index, onClose, onMove }: { photos: EventPhoto[]; in
 }
 
 /* ─── Seção ──────────────────────────────────────────────────────────────── */
+/* "Red Hat" -> "redhat": nome do arquivo em public/images/logos. */
+const logoSlug = (company: string) => company.toLowerCase().replace(/[^a-z0-9]/g, '')
+
 export function EventSection({ event, index }: { event: PortfolioEvent; index: string }) {
   const reduce = useReducedMotion()
   const heroRef = useRef<HTMLButtonElement>(null)
@@ -161,7 +164,10 @@ export function EventSection({ event, index }: { event: PortfolioEvent; index: s
           {/* Duas metades idênticas, cada uma com a lista repetida 3x: a faixa
               anda -50% e recomeça sem emenda, mesmo em tela larga. */}
           {[0, 1].map((copy) => <span className="marquee__group" key={copy}>
-            {[0, 1, 2].flatMap((round) => event.companies.map((company) => <span key={`${round}-${company}`}>{company}<b>·</b></span>))}
+            {[0, 1, 2].flatMap((round) => event.companies.map((company) => <span className="company-tile" key={`${round}-${company}`}>
+              <img src={`/images/logos/${logoSlug(company)}.svg`} alt="" width={40} height={40} loading="lazy" decoding="async" />
+              <small>{company}</small>
+            </span>))}
           </span>)}
         </div>
       </div>
