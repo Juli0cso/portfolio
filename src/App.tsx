@@ -14,7 +14,6 @@ import {
   Hero,
   Skills,
   Projects,
-  GithubActivity,
   Experience,
   Certificates,
   Contact,
@@ -35,8 +34,6 @@ function App() {
           <Skills />
           <Divider />
           <Projects />
-          <Divider />
-          <GithubActivity />
           <Divider />
           <Experience />
           <Divider />

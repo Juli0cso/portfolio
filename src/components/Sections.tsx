@@ -44,19 +44,6 @@ function Reveal({ children, className = '', delay = 0, direction = 'up', scale =
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 export function Hero() {
   const section = useRef<HTMLElement>(null)
-  const [visitors, setVisitors] = useState(() => {
-    const base = parseInt(localStorage.getItem('portfolio-visitors') || '1248', 10)
-    const incremented = base + 1
-    localStorage.setItem('portfolio-visitors', String(incremented))
-    return incremented
-  })
-
-  // Bump visitor every 30s to simulate live count
-  useEffect(() => {
-    const timer = window.setInterval(() => setVisitors(v => v + 1), 30000)
-    return () => window.clearInterval(timer)
-  }, [])
-
   /* Parallax do hero: antes um listener de scroll cru lia getBoundingClientRect()
      a cada evento nativo — leitura de layout síncrona, sem lote por frame — e
      escrevia direto no style. useScroll já entrega o progresso pronto (0 no topo
@@ -90,7 +77,6 @@ export function Hero() {
       <p className="code-comment hero-enter">/* Construindo integrações corporativas, explorando IA generativa e transformando problemas em software. */</p>
       <div className="status-row hero-enter">
         <span><i><b /></i> STATUS: OPEN_TO_WORK</span>
-        <span className="visitors-badge"><i>👁</i> VISITORS: {visitors.toLocaleString()}</span>
       </div>
       <div className="social-row hero-enter">
         <a href="https://github.com/Juli0cso" target="_blank"><GithubIcon /> GITHUB</a>
@@ -102,16 +88,6 @@ export function Hero() {
     </motion.div>
     <motion.div className="hero__visual" style={{ y: visualY }}><InteractiveCharacter /><div className="hero__index">JC&nbsp; /&nbsp; 08</div></motion.div>
     <a href="#skills" className="scroll-mark">SCROLL <i /></a>
-  </section>
-}
-
-/* ─── About ──────────────────────────────────────────────────────────────── */
-export function About() {
-  return <section id="about" className="section shell"><SectionHeading index="04" eyebrow="PROFILE" title="SOBRE MIM" />
-    <Reveal className="about-grid" delay={.1}>
-      <div className="about-terminal"><div className="terminal-bar"><span>PROFILE.README</span><span>● ● ●</span></div><p><em>01</em> Estudante do 8º semestre de Engenharia da Computação, com foco prático em Desenvolvimento Backend, Java e ecossistema Spring Boot. Atualmente estagiando na Defensoria Pública do Distrito Federal (DPDF).</p><p><em>02</em> Tenho experiência com automação de processos, criação e consumo de APIs, web scraping e banco de dados. Gosto de resolver problemas usando código, construindo integrações para sistemas corporativos, usando IA generativa ou trabalhando com robótica e microcontroladores.</p><p><em>03</em> Busco oportunidades para crescer como desenvolvedor backend e aplicar meus conhecimentos em arquitetura de software.</p></div>
-      <div className="about-stats"><article><strong>08</strong><span>SEMESTRE ATUAL</span></article><article><strong>03</strong><span>EXPERIÊNCIAS</span></article><article><strong>2027</strong><span>CONCLUSÃO PREVISTA</span></article><article><strong>JAVA</strong><span>FOCO PRINCIPAL</span></article></div>
-    </Reveal>
   </section>
 }
 
@@ -427,23 +403,6 @@ export function Projects() {
     </Reveal><div className="project-dots">{projects.map((item, index) => <button aria-label={`Abrir ${item.title}`} className={active === index ? 'active' : ''} onClick={() => { setEngaged(true); setDirection(index > active ? 1 : -1); setActive(index) }} key={item.title} />)}</div>
     {fullscreen && project.link && <FullscreenPreview src={project.link} title={project.title} onClose={() => setFullscreen(false)} />}
     {showCode && project.codeSnippets?.length ? <CodeViewer snippets={project.codeSnippets} title={project.title} onClose={() => setShowCode(false)} /> : null}
-  </section>
-}
-
-/* ─── GitHub Activity ────────────────────────────────────────────────────── */
-const activityCells = Array.from({ length: 364 }, (_, index) => {
-  const signal = (index * 17 + index * index * 3 + 11) % 41
-  return signal > 36 ? 4 : signal > 31 ? 3 : signal > 24 ? 2 : signal > 15 ? 1 : 0
-})
-
-export function GithubActivity() {
-  const total = activityCells.reduce<number>((sum, level) => sum + level, 0)
-  return <section id="activity" className="section shell activity"><SectionHeading index="03" eyebrow="OPEN SOURCE" title="GITHUB ACTIVITY" />
-    <Reveal className="activity-panel" delay={.1} scale>
-      <div className="activity-panel__head"><div><span>STATED.FREQ_ANALYSIS</span><b><i /> LIVE_SYNC</b></div><a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /> VIEW_GITHUB</a></div>
-      <div className="activity-scroll"><div className="activity-months"><span>AGO</span><span>OUT</span><span>DEZ</span><span>FEV</span><span>ABR</span><span>JUN</span></div><div className="activity-graph" aria-label="Representação visual da atividade no GitHub">{activityCells.map((level, index) => <i tabIndex={0} className={`level-${level}`} data-count={level ? `${level} contribuições` : 'Sem contribuições'} key={index} />)}<b /></div></div>
-      <div className="activity-panel__foot"><span>TOTAL: <b>{total}</b></span><div><em>LESS</em>{[0, 1, 2, 3, 4].map((level) => <i className={`level-${level}`} key={level} />)}<em>MORE</em></div></div>
-    </Reveal>
   </section>
 }
 
