@@ -438,7 +438,7 @@ export function Certificates() {
             <Page pageNumber={1} renderTextLayer={false} renderAnnotationLayer={false} width={800} />
           </Document>
         ) : (
-          <img src={certificate.image} alt={`Placeholder do certificado ${certificate.title}`} loading="lazy" decoding="async" />
+          <img src={certificate.image} alt={`Certificado ${certificate.title}`} loading="lazy" decoding="async" />
         )}
         <span>CERT::{certificate.index}</span>
       </div>
