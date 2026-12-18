@@ -1004,3 +1004,15 @@ button.project__live-cta { cursor: none; }
 .project-gallery__dots { position: absolute; left: 50%; bottom: 12px; z-index: 2; display: flex; gap: 6px; transform: translateX(-50%); }
 .project-gallery__dots button { width: 22px; height: 5px; padding: 0; border: 0; background: rgba(255,255,255,.35); transition: background .2s, width .2s; }
 .project-gallery__dots button.active { width: 34px; background: var(--red); }
+
+/* ===== Cards de projeto com tamanho fixo e imagem inteira ===== */
+@media (min-width: 901px) {
+  .project { height: 760px; display: flex; flex-direction: column; }
+  .project__head, .project > .metrics, .project__controls { flex-shrink: 0; }
+  .project__body { flex: 1; min-height: 0; height: auto; }
+  .project__image { min-height: 0; height: 100%; }
+  .project__copy { min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--red) transparent; }
+}
+.project__image { background: #0d0d0d; }
+.project__image > img { object-fit: contain; filter: none; }
+.project:hover .project__image > img { transform: none; }
