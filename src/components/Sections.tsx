@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -406,7 +406,7 @@ export function Projects() {
       {project.metrics && <dl className="metrics">{project.metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.count !== undefined ? <CountUp to={metric.count} /> : metric.value}</dd></div>)}</dl>}
       <div className="project__body"><div className={`project__image ${project.link && canEmbed ? 'project__image--live' : ''}`} data-cursor-text={project.link && canEmbed ? '' : 'EXPLORE'}>{project.link && canEmbed
         ? <LivePreview src={project.link} title={project.title} onOpen={() => setFullscreen(true)} />
-        : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
+        : project.gallery?.length ? <ProjectGallery images={project.gallery} key={project.title} /> : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
         {/* Sem site ao vivo, o código passa a ser a ação principal do card. */}
         {(project.link || project.codeSnippets?.length || project.extraLinks?.length) && <div className="project__live">
           {project.link && <button className="project__live-cta" onClick={() => setFullscreen(true)} data-cursor-text="FULL">{project.linkLabel ?? 'TELA CHEIA'} <b>⤢</b></button>}
@@ -422,6 +422,21 @@ export function Projects() {
     {fullscreen && project.link && <FullscreenPreview src={project.link} title={project.title} onClose={() => setFullscreen(false)} />}
     {showCode && project.codeSnippets?.length ? <CodeViewer snippets={project.codeSnippets} title={project.title} onClose={() => setShowCode(false)} /> : null}
   </section>
+}
+
+/* Galeria do card de projeto: setas e pontinhos, com crossfade curto. */
+function ProjectGallery({ images }: { images: { src: string; alt: string }[] }) {
+  const [index, setIndex] = useState(0)
+  const go = (step: number) => setIndex((current) => (current + step + images.length) % images.length)
+  return <div className="project-gallery" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1) }}>
+    <AnimatePresence initial={false}>
+      <motion.img key={images[index].src} src={images[index].src} alt={images[index].alt} loading="lazy" decoding="async"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .3 }} />
+    </AnimatePresence>
+    <button className="project-gallery__arrow project-gallery__arrow--prev" aria-label="Imagem anterior" onClick={() => go(-1)}>←</button>
+    <button className="project-gallery__arrow project-gallery__arrow--next" aria-label="Próxima imagem" onClick={() => go(1)}>→</button>
+    <div className="project-gallery__dots">{images.map((image, i) => <button key={image.src} aria-label={`Ver imagem ${i + 1}`} className={i === index ? 'active' : ''} onClick={() => setIndex(i)} />)}</div>
+  </div>
 }
 
 /* ─── Certificates ───────────────────────────────────────────────────────── */

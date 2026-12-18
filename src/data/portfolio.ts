@@ -90,6 +90,8 @@ export type Project = {
   metrics?: Metric[]
   /** Selo para projetos sem link público (ex.: trabalho institucional). */
   badge?: string
+  /** Várias imagens no lugar da capa: o card mostra setas para passar. */
+  gallery?: { src: string; alt: string }[]
 }
 
 export const projects: Project[] = [
@@ -112,8 +114,13 @@ export const projects: Project[] = [
   {
     index: '02', title: 'Nebula · Defensoria Pública do DF',
     description: 'Sistema desktop usado no atendimento ao público da Defensoria, inclusive em unidades prisionais, com formulários de flagrante, pensão alimentícia e presídio. Fiz sozinho todo o backend: os fluxos no n8n que recebem cada formulário e cadastram o assistido e o atendimento no sistema interno por API REST.',
-    tags: ['PROJETO PROFISSIONAL', 'EM PRODUÇÃO', 'JAVA', 'N8N', 'APIS REST', 'WEBHOOKS'], image: '/api/placeholder/project-nebula.svg',
+    tags: ['PROJETO PROFISSIONAL', 'EM PRODUÇÃO', 'JAVA', 'N8N', 'APIS REST', 'WEBHOOKS'], image: '/images/nebula/nebula-login-1600.jpg',
     badge: 'PROJETO PROFISSIONAL',
+    gallery: [
+      { src: '/images/nebula/nebula-login-1600.jpg', alt: 'Tela de login do Nebula' },
+      { src: '/images/nebula/nebula-flagrante-1600.jpg', alt: 'Formulário de flagrante do Nebula, com o menu de etapas à esquerda (usuário anonimizado)' },
+      { src: '/api/placeholder/project-nebula.svg', alt: 'Diagrama do backend: formulários chegam por webhook ao n8n e viram atendimento via API REST' },
+    ],
     highlights: [
       'Backend inteiro feito por mim: fluxos de flagrante, pensão, presídio e plantão',
       'Webhook recebe o formulário, acha ou cadastra o assistido e abre o atendimento via API',
@@ -133,6 +140,11 @@ export const projects: Project[] = [
     description: 'Plataforma web de IA jurídica da Defensoria Pública do DF, usada pelos defensores públicos. Numa só central, ela gera minutas com ou sem jurisprudência, conversa com a IA usando o contexto de cada processo e transcreve sozinha as oitivas para as audiências de custódia. Resumos e transcrições rodam em fila, em segundo plano, e avisam quando terminam.',
     tags: ['PROJETO PROFISSIONAL', 'IA GENERATIVA', 'LLM', 'APIS REST', 'PLATAFORMA WEB'], image: '/images/lume/lume-inicio-1600.jpg',
     badge: 'PROJETO PROFISSIONAL',
+    gallery: [
+      { src: '/images/lume/lume-inicio-1600.jpg', alt: 'Tela inicial do Lume (dados anonimizados)' },
+      { src: '/images/lume/lume-minuta-1600.jpg', alt: 'Módulo Minuta do Lume (dados anonimizados)' },
+      { src: '/images/lume/lume-custodia-1600.jpg', alt: 'Módulo Custódia do Lume (dados anonimizados)' },
+    ],
     highlights: [
       'Minuta: conversa livre com documentos de contexto de longa duração',
       'Chat Processos: IA com o histórico e os documentos do processo',

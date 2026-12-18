@@ -991,3 +991,16 @@ button.project__live-cta { cursor: none; }
 .lume__screen-layer { position: absolute; inset: 0; }
 .lume__screen picture, .lume__screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .lume__screens figcaption { padding: 9px 12px; border-top: 1px solid var(--border); background: var(--primary); color: var(--muted); font: 500 10px/1.4 var(--mono); letter-spacing: .04em; }
+
+/* Galeria com setas no card de projeto */
+.project-gallery { position: relative; width: 100%; height: 100%; min-height: 290px; background: #0d0d0d; }
+.project-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: none; }
+.project:hover .project-gallery img { transform: none; }
+.project-gallery__arrow { position: absolute; top: 50%; z-index: 2; width: 42px; height: 42px; display: grid; place-items: center; transform: translateY(-50%); border: 2px solid var(--accent); background: var(--primary); color: var(--accent); font: 700 16px/1 var(--mono); box-shadow: 3px 3px 0 var(--red); transition: transform .15s var(--ease-out), background .15s; }
+.project-gallery__arrow:hover { background: var(--red); color: #fff; }
+.project-gallery__arrow:active { transform: translateY(-50%) scale(.95); }
+.project-gallery__arrow--prev { left: 12px; }
+.project-gallery__arrow--next { right: 12px; }
+.project-gallery__dots { position: absolute; left: 50%; bottom: 12px; z-index: 2; display: flex; gap: 6px; transform: translateX(-50%); }
+.project-gallery__dots button { width: 22px; height: 5px; padding: 0; border: 0; background: rgba(255,255,255,.35); transition: background .2s, width .2s; }
+.project-gallery__dots button.active { width: 34px; background: var(--red); }
