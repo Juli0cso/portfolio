@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
-import { certificates, experiences, projects, skills, type Skill } from '../data/portfolio'
+import { certificates, experiences, languages, projects, skills, type Skill, type SkillCategory } from '../data/portfolio'
 import type { CodeSnippet } from '../data/clubeSnippets'
 import { ArrowIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from './Icons'
 import { SectionHeading, REVEAL_SPRING, REVEAL_ROOT } from './Layout'
-import { DecodeText, Tilt, Typewriter } from './Effects'
+import { CountUp, DecodeText, RotatingText, Tilt } from './Effects'
 import { InteractiveCharacter } from './InteractiveCharacter'
 
 /* ─── Scroll reveal wrapper ──────────────────────────────────────────────── */
@@ -44,19 +44,6 @@ function Reveal({ children, className = '', delay = 0, direction = 'up', scale =
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 export function Hero() {
   const section = useRef<HTMLElement>(null)
-  const [visitors, setVisitors] = useState(() => {
-    const base = parseInt(localStorage.getItem('portfolio-visitors') || '1248', 10)
-    const incremented = base + 1
-    localStorage.setItem('portfolio-visitors', String(incremented))
-    return incremented
-  })
-
-  // Bump visitor every 30s to simulate live count
-  useEffect(() => {
-    const timer = window.setInterval(() => setVisitors(v => v + 1), 30000)
-    return () => window.clearInterval(timer)
-  }, [])
-
   /* Parallax do hero: antes um listener de scroll cru lia getBoundingClientRect()
      a cada evento nativo — leitura de layout síncrona, sem lote por frame — e
      escrevia direto no style. useScroll já entrega o progresso pronto (0 no topo
@@ -85,50 +72,54 @@ export function Hero() {
     <motion.div className="hero__content" style={{ y: contentY, opacity: heroOpacity }}>
       <p className="eyebrow hero-enter">// SYSTEM.INIT</p>
       <h1 className="hero-enter"><DecodeText text="JÚLIO CÉSAR" /><span className="hero__surname">SOUSA OLIVEIRA</span></h1>
-      <h2 className="hero-enter"><Typewriter words={['BACKEND JAVA', 'SPRING BOOT DEV', 'API ARCHITECT', 'DEVOPS & AUTOMATION']} /></h2>
-      <p className="hero__summary hero-enter">Estudante do 8º semestre de Engenharia da Computação, com foco em desenvolvimento Backend, Java, Spring Boot, APIs, automação e bancos de dados.</p>
-      <p className="code-comment hero-enter">/* Construindo integrações corporativas, explorando IA generativa e transformando problemas em software. */</p>
+      <h2 className="hero-enter"><RotatingText words={['BACKEND JAVA DEVELOPER', 'AUTOMAÇÃO & INTEGRAÇÕES', 'DEVOPS JR']} /></h2>
+      <p className="hero__summary hero-enter">Estudante do 9º semestre de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada.</p>
       <div className="status-row hero-enter">
         <span><i><b /></i> STATUS: OPEN_TO_WORK</span>
-        <span className="visitors-badge"><i>👁</i> VISITORS: {visitors.toLocaleString()}</span>
+        <span>JÚNIOR · TRAINEE</span>
       </div>
       <div className="social-row hero-enter">
-        <a href="https://github.com/Juli0cso" target="_blank"><GithubIcon /> GITHUB</a>
-        <a href="https://www.linkedin.com/in/juli0cso/" target="_blank"><LinkedinIcon /> LINKEDIN</a>
+        <a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /> GITHUB</a>
+        <a href="https://www.linkedin.com/in/juli0cso/" target="_blank" rel="noreferrer"><LinkedinIcon /> LINKEDIN</a>
         <a href="mailto:jc.nizuu@gmail.com"><MailIcon /> E-MAIL</a>
       </div>
-      <div className="hero__actions hero-enter"><a className="btn btn--dark glitch-click" href="#projects">EXPLORE_PROJECTS</a><a className="btn btn--red glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank">VIEW_RESUME</a></div>
+      <div className="hero__actions hero-enter"><a className="btn btn--dark glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank" rel="noopener" download="curriculo-julio-cesar.pdf">VER CURRÍCULO</a><a className="btn btn--red glitch-click" href="#projects">PROJETOS</a></div>
       <div className="hero__location hero-enter"><span>SYS.LOC: BRASÍLIA, DF</span><span>LAT: 15.8128° S</span><span>LNG: 47.9294° W</span></div>
     </motion.div>
-    <motion.div className="hero__visual" style={{ y: visualY }}><InteractiveCharacter /><div className="hero__index">JC&nbsp; /&nbsp; 08</div></motion.div>
+    <motion.div className="hero__visual" style={{ y: visualY }}><InteractiveCharacter /><div className="hero__index">JC&nbsp; /&nbsp; DEV</div></motion.div>
     <a href="#skills" className="scroll-mark">SCROLL <i /></a>
-  </section>
-}
-
-/* ─── About ──────────────────────────────────────────────────────────────── */
-export function About() {
-  return <section id="about" className="section shell"><SectionHeading index="04" eyebrow="PROFILE" title="SOBRE MIM" />
-    <Reveal className="about-grid" delay={.1}>
-      <div className="about-terminal"><div className="terminal-bar"><span>PROFILE.README</span><span>● ● ●</span></div><p><em>01</em> Estudante do 8º semestre de Engenharia da Computação, com foco prático em Desenvolvimento Backend, Java e ecossistema Spring Boot. Atualmente estagiando na Defensoria Pública do Distrito Federal (DPDF).</p><p><em>02</em> Tenho experiência com automação de processos, criação e consumo de APIs, web scraping e banco de dados. Gosto de resolver problemas usando código, construindo integrações para sistemas corporativos, usando IA generativa ou trabalhando com robótica e microcontroladores.</p><p><em>03</em> Busco oportunidades para crescer como desenvolvedor backend e aplicar meus conhecimentos em arquitetura de software.</p></div>
-      <div className="about-stats"><article><strong>08</strong><span>SEMESTRE ATUAL</span></article><article><strong>03</strong><span>EXPERIÊNCIAS</span></article><article><strong>2027</strong><span>CONCLUSÃO PREVISTA</span></article><article><strong>JAVA</strong><span>FOCO PRINCIPAL</span></article></div>
-    </Reveal>
   </section>
 }
 
 /* ─── Skills ─────────────────────────────────────────────────────────────── */
 export function Skills() {
-  const tabs = [{ key: 'all', label: 'ALL' }, { key: 'backend', label: 'BACKEND & DB' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'tools', label: 'CLOUD & DEV TOOLS' }]
-  const [tab, setTab] = useState('all')
-  const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => tab === 'tools' ? ['tools', 'other'].includes(skill.category) : skill.category === tab), [tab])
-  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" />
-    <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
-    <div className="skill-grid">{filtered.map((skill, index) => <SkillCard skill={skill} index={index} key={skill.name} />)}</div>
+  const tabs: { key: 'all' | SkillCategory; label: string }[] = [
+    { key: 'all', label: 'TODAS' }, { key: 'backend', label: 'BACKEND & DADOS' }, { key: 'automacao', label: 'AUTOMAÇÃO & IA' },
+    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'outros', label: 'IOT & HARDWARE' },
+  ]
+  const [tab, setTab] = useState<'all' | SkillCategory>('all')
+  const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => skill.category === tab), [tab])
+  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="Os quatro primeiros grupos são o que eu uso em produção. Em IoT & Hardware ficam os projetos da faculdade. Passe o mouse para ver o nível de cada uma." />
+    <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
+    {/* A key troca junto com o filtro: a grade remonta e os cards entram de novo
+        em sequência (fade + leve escala), em vez de pular de posição. */}
+    <div className="skill-grid" key={tab}>{filtered.map((skill, index) => <SkillCard skill={skill} index={index} key={skill.name} />)}</div>
+    <p className="skill-languages"><span>IDIOMAS</span>{languages.map((language) => <b key={language}>{language}</b>)}</p>
   </section>
 }
 
 /* ─── Skill card internals ───────────────────────────────────────────────── */
 const skillLabels: Record<string, [string, string, number]> = {
-  Java: ['LANGUAGE', 'FOCO PRINCIPAL', 4], 'Spring Boot': ['FRAMEWORK', 'INTERMEDIÁRIO', 3], Python: ['LANGUAGE', 'INTERMEDIÁRIO', 3], 'C / C++': ['LANGUAGE', 'FAMILIAR', 2], POO: ['PARADIGM', 'INTERMEDIÁRIO', 3], 'APIs REST': ['ARCHITECTURE', 'INTERMEDIÁRIO', 3], 'Web Scraping': ['AUTOMATION', 'INTERMEDIÁRIO', 3], SQL: ['DATABASE', 'INTERMEDIÁRIO', 3], MongoDB: ['DATABASE', 'FAMILIAR', 2], Redis: ['CACHING', 'FAMILIAR', 2], JavaScript: ['LANGUAGE', 'INTERMEDIÁRIO', 3], HTML: ['MARKUP', 'INTERMEDIÁRIO', 3], CSS: ['STYLING', 'INTERMEDIÁRIO', 3], React: ['LIBRARY', 'FAMILIAR', 2], Figma: ['DESIGN', 'FAMILIAR', 2], Git: ['VCS', 'INTERMEDIÁRIO', 3], GitHub: ['PLATFORM', 'INTERMEDIÁRIO', 3], Docker: ['DEV TOOLS', 'FAMILIAR', 2], 'Linux / CLI': ['OPERATING SYSTEM', 'INTERMEDIÁRIO', 3], Bash: ['SHELL', 'FAMILIAR', 2], n8n: ['AUTOMATION', 'INTERMEDIÁRIO', 3], Redes: ['INFRASTRUCTURE', 'INTERMEDIÁRIO', 3], Cibersegurança: ['CYBERSEC', 'FAMILIAR', 2], Security: ['CYBERSEC', 'FAMILIAR', 2], Vercel: ['DEPLOYMENT', 'FAMILIAR', 2], Firebase: ['CLOUD', 'FAMILIAR', 2], 'Google Cloud': ['CLOUD', 'FAMILIAR', 2], Azure: ['CLOUD', 'FAMILIAR', 2], 'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Arduino: ['HARDWARE', 'INTERMEDIÁRIO', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'INTERMEDIÁRIO', 3], Eletrônica: ['HARDWARE', 'INTERMEDIÁRIO', 3], 'Sensor ultrassônico': ['SENSOR', 'FAMILIAR', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4], 'Power BI': ['DATA TOOL', 'FAMILIAR', 2], 'Inglês · Intermediário': ['LANGUAGE', 'INTERMEDIÁRIO', 3], 'Espanhol · Avançado': ['LANGUAGE', 'AVANÇADO', 4],
+  Java: ['LANGUAGE', 'FOCO PRINCIPAL', 4], 'Spring Boot': ['FRAMEWORK', 'EM PRODUÇÃO', 3], 'APIs REST': ['ARCHITECTURE', 'USO DIÁRIO', 4], OAuth2: ['AUTH', 'EM PRODUÇÃO', 3],
+  PostgreSQL: ['DATABASE', 'USO DIÁRIO', 4], Supabase: ['DATABASE', 'EM PRODUÇÃO', 4], Redis: ['CACHING', 'EM PRODUÇÃO', 2], Python: ['LANGUAGE', 'SCRIPTS', 3], 'JUnit / Testes': ['TESTING', 'EM PRODUÇÃO', 3],
+  n8n: ['AUTOMATION', 'USO DIÁRIO', 5], Webhooks: ['INTEGRATION', 'USO DIÁRIO', 4], LLMs: ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 4], MCP: ['AI TOOLING', 'EM PRODUÇÃO', 3], RAG: ['AI RETRIEVAL', 'PROTÓTIPO', 2], 'Chatwoot / Typebot': ['CHATBOT', 'EM PRODUÇÃO', 3],
+  Docker: ['CONTAINERS', 'USO DIÁRIO', 4], 'Linux / CLI': ['OPERATING SYSTEM', 'USO DIÁRIO', 3], Bash: ['SHELL', 'INTERMEDIÁRIO', 3], Nginx: ['WEB SERVER', 'EM PRODUÇÃO', 3], 'Oracle Cloud': ['CLOUD', 'EM PRODUÇÃO', 3], 'Git / GitHub': ['VCS', 'USO DIÁRIO', 3],
+  React: ['LIBRARY', 'EM PRODUÇÃO', 3], JavaScript: ['LANGUAGE', 'USO DIÁRIO', 3], 'HTML / CSS': ['MARKUP', 'INTERMEDIÁRIO', 3],
+  'Spring Data JPA': ['PERSISTENCE', 'EM PRODUÇÃO', 3], SQL: ['DATABASE', 'USO DIÁRIO', 3], POO: ['PARADIGM', 'INTERMEDIÁRIO', 3], 'Web Scraping': ['AUTOMATION', 'INTERMEDIÁRIO', 3],
+  'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Redes: ['INFRASTRUCTURE', 'BASE', 2], TypeScript: ['LANGUAGE', 'EM PRODUÇÃO', 3], Tailwind: ['STYLING', 'EM PRODUÇÃO', 3], Figma: ['DESIGN', 'FAMILIAR', 2],
+  'C / C++': ['LANGUAGE', 'FACULDADE', 2], MongoDB: ['DATABASE', 'ESTUDEI', 1], Firebase: ['CLOUD', 'ESTUDEI', 1], Vercel: ['DEPLOYMENT', 'USO PONTUAL', 2], AWS: ['CLOUD', 'INTERMEDIÁRIO', 3], 'Google Cloud': ['CLOUD', 'ESTUDEI', 1], Azure: ['CLOUD', 'ESTUDEI', 1],
+  'C#': ['LANGUAGE', 'FAMILIAR', 2], '.NET': ['FRAMEWORK', 'FAMILIAR', 2], PocketBase: ['DATABASE', 'EM PRODUÇÃO', 3], SOAP: ['INTEGRATION', 'EM PRODUÇÃO', 2],
+  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2],
 }
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {
@@ -408,18 +399,24 @@ export function Projects() {
   const section = useRef<HTMLElement>(null)
   const sectionInView = useInView(section, { margin: '-25% 0px' })
   useEffect(() => { if (paused || fullscreen || engaged || !sectionInView) return; const timer = window.setInterval(() => move(1), 35000); return () => window.clearInterval(timer) }, [paused, active, fullscreen, engaged, sectionInView])
-  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas em produção que eu construí e mantenho, ao lado de projetos conceituais das minhas áreas de atuação: backend, automação e sistemas embarcados." />
+  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas que eu construí ou dos quais fiz parte, de backend a automação e IA." />
     <Reveal className="project-tilt" delay={.1} scale>
       <Tilt className="" max={2}><article className={`project project--${direction > 0 ? 'next' : 'prev'}`} key={project.title}>
-      <div className="project__head"><div><h3>{project.title}</h3><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project__meta">{project.link && <span className="project__badge"><i />LIVE</span>}<span className="project__number">PROJECT::{project.index}</span></div></div>
+      <div className="project__head"><div><h3>{project.title}</h3><div className="tags">{project.tags.filter((tag) => tag !== project.badge).map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project__meta">{project.link && <span className="project__badge"><i />LIVE</span>}{project.badge && <span className="project__badge project__badge--static">{project.badge}</span>}<span className="project__number">PROJECT::{project.index}</span></div></div>
+      {project.metrics && <dl className="metrics">{project.metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.count !== undefined ? <CountUp to={metric.count} /> : metric.value}</dd></div>)}</dl>}
       <div className="project__body"><div className={`project__image ${project.link && canEmbed ? 'project__image--live' : ''}`} data-cursor-text={project.link && canEmbed ? '' : 'EXPLORE'}>{project.link && canEmbed
         ? <LivePreview src={project.link} title={project.title} onOpen={() => setFullscreen(true)} />
-        : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
+        : project.gallery?.length ? <ProjectGallery images={project.gallery} key={project.title} /> : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
         {/* Sem site ao vivo, o código passa a ser a ação principal do card. */}
-        {(project.link || project.codeSnippets?.length) && <div className="project__live">
+        {project.link && <a className="project__visit" href={project.link} target="_blank" rel="noopener noreferrer" data-cursor-text="ABRIR">
+          <i aria-hidden="true" /><span>ACESSAR O SITE NO AR</span><small>{project.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small><b aria-hidden="true">↗</b>
+        </a>}
+        {(project.link || project.codeSnippets?.length || project.extraLinks?.length) && <div className="project__live">
           {project.link && <button className="project__live-cta" onClick={() => setFullscreen(true)} data-cursor-text="FULL">{project.linkLabel ?? 'TELA CHEIA'} <b>⤢</b></button>}
           {project.codeSnippets?.length ? <button className={project.link ? 'project__live-alt' : 'project__live-cta'} onClick={() => setShowCode(true)} data-cursor-text="CODE">{project.link ? 'CÓDIGO' : 'VER CÓDIGO'} <b>{'{ }'}</b></button> : null}
-          {project.extraLinks?.map((extra) => <a className="project__live-alt" href={extra.href} target="_blank" rel="noreferrer noopener" key={extra.href}>{extra.label}</a>)}
+          {project.extraLinks?.map((extra) => extra.href.startsWith('#')
+            ? <a className="project__live-alt" href={extra.href} key={extra.href}>{extra.label}</a>
+            : <a className="project__live-alt" href={extra.href} target="_blank" rel="noreferrer noopener" key={extra.href}>{extra.label}</a>)}
         </div>}
       </div></div>
       <div className="project__controls"><span>{String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><div><button aria-label="Projeto anterior" onClick={() => pick(-1)}>←</button><button aria-label="Próximo projeto" onClick={() => pick(1)}>→</button></div></div>
@@ -430,21 +427,19 @@ export function Projects() {
   </section>
 }
 
-/* ─── GitHub Activity ────────────────────────────────────────────────────── */
-const activityCells = Array.from({ length: 364 }, (_, index) => {
-  const signal = (index * 17 + index * index * 3 + 11) % 41
-  return signal > 36 ? 4 : signal > 31 ? 3 : signal > 24 ? 2 : signal > 15 ? 1 : 0
-})
-
-export function GithubActivity() {
-  const total = activityCells.reduce<number>((sum, level) => sum + level, 0)
-  return <section id="activity" className="section shell activity"><SectionHeading index="03" eyebrow="OPEN SOURCE" title="GITHUB ACTIVITY" />
-    <Reveal className="activity-panel" delay={.1} scale>
-      <div className="activity-panel__head"><div><span>STATED.FREQ_ANALYSIS</span><b><i /> LIVE_SYNC</b></div><a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /> VIEW_GITHUB</a></div>
-      <div className="activity-scroll"><div className="activity-months"><span>AGO</span><span>OUT</span><span>DEZ</span><span>FEV</span><span>ABR</span><span>JUN</span></div><div className="activity-graph" aria-label="Representação visual da atividade no GitHub">{activityCells.map((level, index) => <i tabIndex={0} className={`level-${level}`} data-count={level ? `${level} contribuições` : 'Sem contribuições'} key={index} />)}<b /></div></div>
-      <div className="activity-panel__foot"><span>TOTAL: <b>{total}</b></span><div><em>LESS</em>{[0, 1, 2, 3, 4].map((level) => <i className={`level-${level}`} key={level} />)}<em>MORE</em></div></div>
-    </Reveal>
-  </section>
+/* Galeria do card de projeto: setas e pontinhos, com crossfade curto. */
+function ProjectGallery({ images }: { images: { src: string; alt: string }[] }) {
+  const [index, setIndex] = useState(0)
+  const go = (step: number) => setIndex((current) => (current + step + images.length) % images.length)
+  return <div className="project-gallery" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1) }}>
+    <AnimatePresence initial={false}>
+      <motion.img key={images[index].src} src={images[index].src} alt={images[index].alt} loading="lazy" decoding="async"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .3 }} />
+    </AnimatePresence>
+    <button className="project-gallery__arrow project-gallery__arrow--prev" aria-label="Imagem anterior" onClick={() => go(-1)}>←</button>
+    <button className="project-gallery__arrow project-gallery__arrow--next" aria-label="Próxima imagem" onClick={() => go(1)}>→</button>
+    <div className="project-gallery__dots">{images.map((image, i) => <button key={image.src} aria-label={`Ver imagem ${i + 1}`} className={i === index ? 'active' : ''} onClick={() => setIndex(i)} />)}</div>
+  </div>
 }
 
 /* ─── Certificates ───────────────────────────────────────────────────────── */
@@ -463,7 +458,7 @@ export function Certificates() {
             <Page pageNumber={1} renderTextLayer={false} renderAnnotationLayer={false} width={800} />
           </Document>
         ) : (
-          <img src={certificate.image} alt={`Placeholder do certificado ${certificate.title}`} loading="lazy" decoding="async" />
+          <img src={certificate.image} alt={`Certificado ${certificate.title}`} loading="lazy" decoding="async" />
         )}
         <span>CERT::{certificate.index}</span>
       </div>
@@ -477,95 +472,78 @@ export function Certificates() {
 }
 
 export function Experience() {
-  const modelRef = useRef<any>(null)
+  const pin = useRef<HTMLDivElement>(null)
+  const viewport = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  /* Quanto a lista passa da altura da foto. Esse excesso vira altura extra da
+     seção: enquanto você rola por ele, foto e painel ficam presos na tela e só
+     a lista sobe. Em tela estreita (empilhado) não há trava: distance = 0. */
+  const [distance, setDistance] = useState(0)
 
   useEffect(() => {
-    const model = modelRef.current
-    if (!model || customElements.get('model-viewer')) return
-
-    const loadModelViewer = () => {
-      if (customElements.get('model-viewer') || document.querySelector('[data-model-viewer-loader]')) return
-      const script = document.createElement('script')
-      script.type = 'module'
-      script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'
-      script.dataset.modelViewerLoader = 'true'
-      document.head.appendChild(script)
+    const desktop = window.matchMedia('(min-width: 901px)')
+    const measure = () => {
+      if (!viewport.current || !list.current || !desktop.matches) { setDistance(0); return }
+      setDistance(Math.max(0, list.current.scrollHeight - viewport.current.clientHeight))
     }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      loadModelViewer()
-      observer.disconnect()
-    }, { rootMargin: '1000px' })
-
-    observer.observe(model)
-    return () => observer.disconnect()
+    const observer = new ResizeObserver(measure)
+    if (viewport.current) observer.observe(viewport.current)
+    if (list.current) observer.observe(list.current)
+    desktop.addEventListener('change', measure)
+    measure()
+    return () => { observer.disconnect(); desktop.removeEventListener('change', measure) }
   }, [])
 
-  useEffect(() => {
-    const model = modelRef.current
-    if (!model) return
+  const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] })
+  /* A mola deixa a rolagem da lista macia, sem o degrau da roda do mouse. */
+  const listY = useSpring(useTransform(scrollYProgress, (p) => -p * distance), { stiffness: 140, damping: 28, mass: .4 })
+  /* Zoom da foto: começa ampliada e assenta ao longo da trava. */
+  const zoom = useSpring(useTransform(scrollYProgress, [0, 1], [1.14, 1.02]), { stiffness: 120, damping: 30 })
+  const progress = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
 
-    // Removed allowMotion matchMedia to ensure it always tracks on desktop/mouse move.
-
-    let frame = 0
-    let visible = false
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-    }, { rootMargin: '150px' })
-    observer.observe(model)
-
-    const move = (e: MouseEvent) => {
-      if (!visible) return
-      const { clientX, clientY } = e
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        if (!modelRef.current || !customElements.get('model-viewer')) return
-        const x = (clientX / window.innerWidth - 0.5) * 2
-        const y = (clientY / window.innerHeight - 0.5) * 2
-        const theta = x * -12
-        const phi = 90 + y * 10
-        modelRef.current.cameraOrbit = `${theta}deg ${phi}deg auto`
-      })
-    }
-    window.addEventListener('mousemove', move, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('mousemove', move)
-    }
-  }, [])
-
-  return <section id="experience" className="section shell"><SectionHeading index="04" eyebrow="EXPERIENCE" title="MINHA JORNADA" />
-    <Reveal className="journey" delay={.1}>
-      <div className="journey__portrait" style={{ background: 'transparent' }} data-cursor-text="JÚLIO">
-        <model-viewer 
-          ref={modelRef}
-          src="/gordao-low-depth-portrait.glb" 
-          alt="3D Portrait of Júlio César" 
-          loading="lazy"
-          disable-zoom
-          disable-pan
-          interaction-prompt="none"
-          orientation="180deg 0deg 0deg"
-          style={{ width: '100%', height: '100%', minHeight: '300px', backgroundColor: 'transparent' }}
-        ></model-viewer>
-        <span>gordao-low-depth-portrait.glb</span>
+  return <section id="experience" className="section shell"><SectionHeading index="03" eyebrow="EXPERIENCE" title="EXPERIÊNCIA" description="Estágios em ordem do mais recente, com o que eu entreguei em cada um." />
+    <div ref={pin} className="journey-pin" style={{ '--pin-extra': `${distance}px` } as React.CSSProperties}>
+      <div className="journey">
+        <motion.div className="journey__frame" data-cursor-text="JÚLIO"
+          initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+          viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1, ease: [.16, 1, .3, 1] }}>
+          <picture>
+            <source type="image/webp" srcSet="/images/julio-expojud-560.webp 560w, /images/julio-expojud-960.webp 960w" sizes="(max-width: 560px) 90vw, 420px" />
+            <motion.img style={{ scale: zoom }} src="/images/julio-expojud-960.jpg" srcSet="/images/julio-expojud-560.jpg 560w, /images/julio-expojud-960.jpg 960w" sizes="(max-width: 560px) 90vw, 420px" width={960} height={1715} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
+          </picture>
+          <span className="journey__tag journey__tag--top">JC.DEV // BSB</span>
+          <span className="journey__tag journey__tag--bottom">EXPOJUD 2026</span>
+        </motion.div>
+        <div ref={viewport} className={`journey__viewport ${distance > 0 ? 'is-pinned' : ''}`}>
+          <motion.div ref={list} className="timeline" style={{ y: distance > 0 ? listY : 0 }}>
+            <span className="timeline__beam" aria-hidden="true" />
+            {experiences.map((experience, index) => (
+              <motion.article key={experience.role} className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone } as React.CSSProperties}
+                initial={{ opacity: 0, filter: 'blur(12px)', x: 60, scale: .98, skewX: 2 }}
+                whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1, skewX: 0 }}
+                viewport={{ once: true, margin: '-8% 0px' }}
+                transition={{ duration: .8, delay: index * .12, ease: [.16, 1, .3, 1] }}>
+                <i className="timeline__node" aria-hidden="true"><em /><em /><b /></i>
+                <time className="timeline__date">{experience.date}</time>
+                <div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div>
+                <h4>{experience.company}</h4>
+                <ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                {experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}
+              </motion.article>
+            ))}
+          </motion.div>
+          {distance > 0 && <span className="journey__progress" aria-hidden="true"><motion.i style={{ height: progress }} /></span>}
+        </div>
       </div>
-      <div className="timeline">{experiences.map((experience, index) => (
-        <Reveal key={experience.role} delay={index * .12}>
-          <article className="timeline-item" style={{ '--tone': experience.tone, '--delay': `${index * 120}ms` } as React.CSSProperties}><i /><div className="timeline__head"><div><h3>{experience.role}</h3><span>{experience.date}</span></div><b>{experience.status}</b></div><h4>{experience.company}</h4><ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul></article>
-        </Reveal>
-      ))}</div>
-    </Reveal>
+    </div>
   </section>
 }
 
 /* ─── Education ──────────────────────────────────────────────────────────── */
 export function Education() {
-  return <section id="education" className="section shell"><SectionHeading index="06" eyebrow="ACADEMIC_LOG" title="FORMAÇÃO ACADÊMICA" />
+  return <section id="education" className="section shell"><SectionHeading index="06" eyebrow="ACADEMIC_LOG" title="FORMAÇÃO" />
     <Reveal delay={.1} scale>
-      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA · ASA NORTE</p><div className="education-card__line"><span>Cursando o 8º semestre</span><span>PREVISÃO DE CONCLUSÃO: JULHO/2027</span></div><div className="education-progress"><i /></div><small>ACADEMIC.PROGRESS / 08_OF_10_SEMESTERS</small></article>
+      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA</p><div className="education-card__line"><span>Semestre atual</span><span>9º</span></div><div className="education-card__line"><span>Formatura prevista</span><span>JULHO/2027</span></div></article>
     </Reveal>
   </section>
 }
@@ -622,13 +600,13 @@ function ContactForm() {
   const enviando = state === 'sending'
 
   return <form className="contact-form" onSubmit={submit} noValidate={false}>
-    <h3>SEND MESSAGE</h3>
+    <h3>ENVIAR MENSAGEM</h3>
     <label><span>[ NOME ]</span><input name="name" required disabled={enviando} /></label>
-    <label><span>[ EMAIL_ADDRESS ]</span><input type="email" name="email" required disabled={enviando} /></label>
-    <label><span>[ DATA_PAYLOAD ]</span><textarea name="message" rows={6} required disabled={enviando} /></label>
+    <label><span>[ E-MAIL ]</span><input type="email" name="email" required disabled={enviando} /></label>
+    <label><span>[ MENSAGEM ]</span><textarea name="message" rows={6} required disabled={enviando} /></label>
     <input className="contact-form__trap" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
     <button type="submit" disabled={enviando}>
-      {enviando ? '[ ENVIANDO... ]' : '[ SEND MESSAGE ]'} <ArrowIcon size={14} />
+      {enviando ? '[ ENVIANDO... ]' : '[ ENVIAR ]'} <ArrowIcon size={14} />
     </button>
     <p className={`contact-form__status is-${state}`} role="status" aria-live="polite">
       {state === 'sent' && 'Mensagem enviada. Respondo assim que puder.'}
@@ -638,12 +616,12 @@ function ContactForm() {
 }
 
 export function Contact() {
-  return <section id="contact" className="section shell"><SectionHeading index="06" eyebrow="GET IN TOUCH" title="CONTACT ME" />
+  return <section id="contact" className="section shell"><SectionHeading index="07" eyebrow="GET IN TOUCH" title="CONTATO" />
     <Reveal className="contact-grid" delay={.1}>
-      <Reveal className="contact-copy" direction="left" delay={.15}><h3>Let's start a conversation</h3><p>Have a project in mind, an opportunity or want to talk about backend, automation and technology? I'm available to build something relevant.</p>
-        <a href="mailto:jc.nizuu@gmail.com"><i><MailIcon /></i><span><small>Email</small>jc.nizuu@gmail.com</span></a>
+      <Reveal className="contact-copy" direction="left" delay={.15}><h3>Vamos conversar</h3><p>Tem uma vaga júnior ou trainee, um projeto ou quer falar sobre backend, automação e IA aplicada? Respondo por e-mail, LinkedIn ou telefone.</p>
+        <a href="mailto:jc.nizuu@gmail.com"><i><MailIcon /></i><span><small>E-mail</small>jc.nizuu@gmail.com</span></a>
         <a href="tel:+5561985695532"><i><PhoneIcon /></i><span><small>Telefone</small>+55 (61) 98569-5532</span></a>
-        <div className="contact-social"><span>CONNECT</span><a href="https://github.com/Juli0cso" target="_blank"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank"><LinkedinIcon /></a></div>
+        <div className="contact-social"><span>REDES</span><a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank" rel="noreferrer"><LinkedinIcon /></a></div>
       </Reveal>
       <Reveal direction="right" delay={.25} scale>
         <ContactForm />

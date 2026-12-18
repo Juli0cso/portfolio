@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion'
 
 const glyphs = '01!@#$%^&*><{}[]ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
@@ -31,24 +32,48 @@ export function DecodeText({ text, className = '' }: { text: string; className?:
   </span>
 }
 
-export function Typewriter({ words }: { words: string[] }) {
-  const [word, setWord] = useState(0)
-  const [value, setValue] = useState('')
-  const [deleting, setDeleting] = useState(false)
-
+/* Título rotativo: troca a palavra inteira com um fade + deslize curto, em vez
+   de "digitar" letra a letra. O texto fica legível o tempo todo e o recrutador
+   não precisa esperar a máquina de escrever terminar para ler o cargo. */
+export function RotatingText({ words, interval = 2800 }: { words: string[]; interval?: number }) {
+  const [index, setIndex] = useState(0)
   useEffect(() => {
-    const target = words[word]
-    let delay = deleting ? 40 : 75
-    if (!deleting && value === target) delay = 1800
-    const timer = window.setTimeout(() => {
-      if (!deleting && value === target) setDeleting(true)
-      else if (deleting && value === '') { setDeleting(false); setWord((index) => (index + 1) % words.length) }
-      else setValue(deleting ? target.slice(0, value.length - 1) : target.slice(0, value.length + 1))
-    }, delay)
-    return () => window.clearTimeout(timer)
-  }, [value, deleting, word, words])
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), interval)
+    return () => window.clearInterval(timer)
+  }, [words.length, interval])
+  return <span className="rotating-text" aria-live="off">
+    {/* Leitor de tela e buscador recebem a lista completa de uma vez. */}
+    <span className="sr-only">{words.join(' · ')}</span>
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.span
+        key={words[index]}
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: .28, ease: [0.22, 1, 0.36, 1] }}
+      >{words[index]}</motion.span>
+    </AnimatePresence>
+  </span>
+}
 
-  return <span className="typewriter">{value}<i /></span>
+/* Número que conta de 0 até o valor na primeira vez que entra na tela. Escreve
+   direto no nó (sem re-render a cada quadro) e, com movimento reduzido, já
+   nasce no valor final. */
+export function CountUp({ to, duration = .8, className = '' }: { to: number; duration?: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    const node = ref.current
+    if (!node || !inView) return
+    if (reduce) { node.textContent = String(to); return }
+    const controls = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (value) => { node.textContent = String(Math.round(value)) } })
+    return () => controls.stop()
+  }, [inView, reduce, to, duration])
+  /* O valor final é o que vai no HTML pré-renderizado (ver vite.config.ts); aqui
+     no cliente a contagem parte do zero. */
+  return <span ref={ref} className={className}>{reduce ? to : 0}</span>
 }
 
 export function Tilt({ children, className = '', max = 8 }: { children: ReactNode; className?: string; max?: number }) {

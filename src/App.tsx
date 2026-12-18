@@ -3,6 +3,8 @@ import { InteractionSound } from './components/Effects'
 import AnimatedBackground from './components/AnimatedBackground'
 import CustomCursor from './components/CustomCursor'
 import LoadingScreen from './components/LoadingScreen'
+import { EventSection } from './components/EventSection'
+import { expojud } from './data/events'
 import {
   Header,
   AssistantRail,
@@ -14,9 +16,9 @@ import {
   Hero,
   Skills,
   Projects,
-  GithubActivity,
   Experience,
   Certificates,
+  Education,
   Contact,
 } from './components/Sections'
 
@@ -36,11 +38,13 @@ function App() {
           <Divider />
           <Projects />
           <Divider />
-          <GithubActivity />
-          <Divider />
           <Experience />
           <Divider />
+          <EventSection event={expojud} index="04" />
+          <Divider />
           <Certificates />
+          <Divider />
+          <Education />
           <Divider />
           <Contact />
         </main>
