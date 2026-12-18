@@ -454,40 +454,68 @@ export function Certificates() {
 }
 
 export function Experience() {
-  const portrait = useRef<HTMLDivElement>(null)
-  /* Zoom ligado à rolagem: a foto começa ampliada e assenta enquanto a seção
-     passa pela tela. A mola tira o tremido da roda do mouse. */
-  const { scrollYProgress } = useScroll({ target: portrait, offset: ['start end', 'end start'] })
-  const zoom = useSpring(useTransform(scrollYProgress, [0, .5], [1.14, 1.02]), { stiffness: 120, damping: 30 })
+  const pin = useRef<HTMLDivElement>(null)
+  const viewport = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  /* Quanto a lista passa da altura da foto. Esse excesso vira altura extra da
+     seção: enquanto você rola por ele, foto e painel ficam presos na tela e só
+     a lista sobe. Em tela estreita (empilhado) não há trava: distance = 0. */
+  const [distance, setDistance] = useState(0)
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 901px)')
+    const measure = () => {
+      if (!viewport.current || !list.current || !desktop.matches) { setDistance(0); return }
+      setDistance(Math.max(0, list.current.scrollHeight - viewport.current.clientHeight))
+    }
+    const observer = new ResizeObserver(measure)
+    if (viewport.current) observer.observe(viewport.current)
+    if (list.current) observer.observe(list.current)
+    desktop.addEventListener('change', measure)
+    measure()
+    return () => { observer.disconnect(); desktop.removeEventListener('change', measure) }
+  }, [])
+
+  const { scrollYProgress } = useScroll({ target: pin, offset: ['start start', 'end end'] })
+  /* A mola deixa a rolagem da lista macia, sem o degrau da roda do mouse. */
+  const listY = useSpring(useTransform(scrollYProgress, (p) => -p * distance), { stiffness: 140, damping: 28, mass: .4 })
+  /* Zoom da foto: começa ampliada e assenta ao longo da trava. */
+  const zoom = useSpring(useTransform(scrollYProgress, [0, 1], [1.14, 1.02]), { stiffness: 120, damping: 30 })
+  const progress = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
 
   return <section id="experience" className="section shell"><SectionHeading index="03" eyebrow="EXPERIENCE" title="EXPERIÊNCIA" description="Estágios em ordem do mais recente, com o que eu entreguei em cada um." />
-    <div className="journey">
-      <motion.div ref={portrait} className="journey__frame" data-cursor-text="JÚLIO"
-        initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
-        viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1, ease: [.16, 1, .3, 1] }}>
-        <picture>
-          <source type="image/webp" srcSet="/images/julio-expojud-560.webp 560w, /images/julio-expojud-960.webp 960w" sizes="(max-width: 560px) 90vw, 420px" />
-          <motion.img style={{ scale: zoom }} src="/images/julio-expojud-960.jpg" srcSet="/images/julio-expojud-560.jpg 560w, /images/julio-expojud-960.jpg 960w" sizes="(max-width: 560px) 90vw, 420px" width={960} height={1715} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
-        </picture>
-        <span className="journey__tag journey__tag--top">JC.DEV // BSB</span>
-        <span className="journey__tag journey__tag--bottom">EXPOJUD 2026</span>
-      </motion.div>
-      <div className="timeline">
-        <span className="timeline__beam" aria-hidden="true" />
-        {experiences.map((experience, index) => (
-          <motion.article key={experience.role} className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone } as React.CSSProperties}
-            initial={{ opacity: 0, filter: 'blur(12px)', x: 60, scale: .98, skewX: 2 }}
-            whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1, skewX: 0 }}
-            viewport={{ once: true, margin: '-12% 0px' }}
-            transition={{ duration: .8, delay: index * .15, ease: [.16, 1, .3, 1] }}>
-            <i className="timeline__node" aria-hidden="true"><em /><em /><b /></i>
-            <time className="timeline__date">{experience.date}</time>
-            <div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div>
-            <h4>{experience.company}</h4>
-            <ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>
-            {experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}
-          </motion.article>
-        ))}
+    <div ref={pin} className="journey-pin" style={{ '--pin-extra': `${distance}px` } as React.CSSProperties}>
+      <div className="journey">
+        <motion.div className="journey__frame" data-cursor-text="JÚLIO"
+          initial={{ clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+          viewport={{ once: true, margin: '-10% 0px' }} transition={{ duration: 1, ease: [.16, 1, .3, 1] }}>
+          <picture>
+            <source type="image/webp" srcSet="/images/julio-expojud-560.webp 560w, /images/julio-expojud-960.webp 960w" sizes="(max-width: 560px) 90vw, 420px" />
+            <motion.img style={{ scale: zoom }} src="/images/julio-expojud-960.jpg" srcSet="/images/julio-expojud-560.jpg 560w, /images/julio-expojud-960.jpg 960w" sizes="(max-width: 560px) 90vw, 420px" width={960} height={1715} loading="lazy" decoding="async" alt="Júlio César na ExpoJud 2026, de corpo inteiro, com o crachá do evento" />
+          </picture>
+          <span className="journey__tag journey__tag--top">JC.DEV // BSB</span>
+          <span className="journey__tag journey__tag--bottom">EXPOJUD 2026</span>
+        </motion.div>
+        <div ref={viewport} className={`journey__viewport ${distance > 0 ? 'is-pinned' : ''}`}>
+          <motion.div ref={list} className="timeline" style={{ y: distance > 0 ? listY : 0 }}>
+            <span className="timeline__beam" aria-hidden="true" />
+            {experiences.map((experience, index) => (
+              <motion.article key={experience.role} className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone } as React.CSSProperties}
+                initial={{ opacity: 0, filter: 'blur(12px)', x: 60, scale: .98, skewX: 2 }}
+                whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, scale: 1, skewX: 0 }}
+                viewport={{ once: true, margin: '-8% 0px' }}
+                transition={{ duration: .8, delay: index * .12, ease: [.16, 1, .3, 1] }}>
+                <i className="timeline__node" aria-hidden="true"><em /><em /><b /></i>
+                <time className="timeline__date">{experience.date}</time>
+                <div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div>
+                <h4>{experience.company}</h4>
+                <ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                {experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}
+              </motion.article>
+            ))}
+          </motion.div>
+          {distance > 0 && <span className="journey__progress" aria-hidden="true"><motion.i style={{ height: progress }} /></span>}
+        </div>
       </div>
     </div>
   </section>

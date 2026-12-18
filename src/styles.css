@@ -933,3 +933,21 @@ button.project__live-cta { cursor: none; }
 /* ===== Skills: grade mais larga, menos linhas empilhadas ===== */
 .skill-grid { max-width: 1240px; gap: 16px 18px; }
 .skills { min-height: 560px; }
+
+/* ===== Experiência presa na tela: a lista rola dentro da altura da foto ===== */
+.journey-pin { position: relative; --journey-h: min(calc(100vh - 150px), 720px); height: calc(100vh + var(--pin-extra, 0px)); margin-top: -40px; }
+/* A trava ocupa a tela inteira (top 0, 100vh): assim o trecho em que ela fica
+   presa é exatamente --pin-extra, o mesmo que a lista precisa andar. */
+.journey-pin > .journey { position: sticky; top: 0; height: 100vh; padding-top: 70px; align-content: center; align-items: stretch; }
+.journey-pin .journey__frame { position: relative; top: auto; height: var(--journey-h); }
+.journey__viewport { position: relative; height: var(--journey-h); overflow: hidden; }
+.journey__viewport.is-pinned { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 0, #000 88%, transparent); }
+.journey__viewport .timeline { will-change: transform; padding-bottom: 40px; }
+.journey__progress { position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.journey__progress i { display: block; width: 100%; background: var(--red); }
+@media (max-width: 900px) {
+  .journey-pin { height: auto; }
+  .journey-pin > .journey { position: relative; top: auto; }
+  .journey-pin .journey__frame { height: auto; }
+  .journey__viewport { height: auto; overflow: visible; }
+}
