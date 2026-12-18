@@ -33,7 +33,7 @@ export function prerenderContent() {
 <main>
 <section id="home"><h1>${esc(SITE.name)}</h1>
 <p>Backend Java Developer · Automação &amp; Integrações · DevOps Jr</p>
-<p>Estudante de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada. Aberto a vagas júnior e trainee. Brasília, DF.</p>
+<p>Estudante do 9º semestre de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada. Aberto a vagas júnior e trainee. Brasília, DF.</p>
 <p><a href="#eventos">Apresentei o Lume na ExpoJud 2026</a></p></section>
 
 <section id="skills"><h2>Skills</h2>
@@ -64,7 +64,7 @@ ${list(expojud.product.modules.map((module) => `${module.name}: ${module.descrip
 ${list(certificates.map((certificate) => `${certificate.title} · ${certificate.issuer} · ${certificate.date}`))}</section>
 
 <section id="education"><h2>Formação</h2>
-<p>Engenharia da Computação · UniCEUB, Brasília · formatura prevista para julho/2027.</p></section>
+<p>Engenharia da Computação · UniCEUB, Brasília · 9º semestre · formatura prevista para julho/2027.</p></section>
 
 <section id="contact"><h2>Contato</h2>
 <p>E-mail: <a href="mailto:${SITE.email}">${SITE.email}</a> · Telefone: <a href="tel:+5561985695532">${esc(SITE.phone)}</a></p>

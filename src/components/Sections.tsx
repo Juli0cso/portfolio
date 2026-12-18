@@ -73,7 +73,7 @@ export function Hero() {
       <p className="eyebrow hero-enter">// SYSTEM.INIT</p>
       <h1 className="hero-enter"><DecodeText text="JÚLIO CÉSAR" /><span className="hero__surname">SOUSA OLIVEIRA</span></h1>
       <h2 className="hero-enter"><RotatingText words={['BACKEND JAVA DEVELOPER', 'AUTOMAÇÃO & INTEGRAÇÕES', 'DEVOPS JR']} /></h2>
-      <p className="hero__summary hero-enter">Estudante de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada.</p>
+      <p className="hero__summary hero-enter">Estudante do 9º semestre de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada.</p>
       <div className="status-row hero-enter">
         <span><i><b /></i> STATUS: OPEN_TO_WORK</span>
         <span>JÚNIOR · TRAINEE</span>
@@ -119,8 +119,7 @@ const skillLabels: Record<string, [string, string, number]> = {
   'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Redes: ['INFRASTRUCTURE', 'BASE', 2], TypeScript: ['LANGUAGE', 'EM PRODUÇÃO', 3], Tailwind: ['STYLING', 'EM PRODUÇÃO', 3], Figma: ['DESIGN', 'FAMILIAR', 2],
   'C / C++': ['LANGUAGE', 'FACULDADE', 2], MongoDB: ['DATABASE', 'ESTUDEI', 1], Firebase: ['CLOUD', 'ESTUDEI', 1], Vercel: ['DEPLOYMENT', 'USO PONTUAL', 2], AWS: ['CLOUD', 'INTERMEDIÁRIO', 3], 'Google Cloud': ['CLOUD', 'ESTUDEI', 1], Azure: ['CLOUD', 'ESTUDEI', 1],
   'C#': ['LANGUAGE', 'FAMILIAR', 2], '.NET': ['FRAMEWORK', 'FAMILIAR', 2], PocketBase: ['DATABASE', 'EM PRODUÇÃO', 3], SOAP: ['INTEGRATION', 'EM PRODUÇÃO', 2],
-  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3],
-  'Power BI': ['DATA TOOL', 'ESTUDEI', 1], Cibersegurança: ['CYBERSEC', 'BASE', 1], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2], 'Sensor ultrassônico': ['SENSOR', 'FACULDADE', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4],
+  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2],
 }
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {
@@ -524,7 +523,7 @@ export function Experience() {
 export function Education() {
   return <section id="education" className="section shell"><SectionHeading index="06" eyebrow="ACADEMIC_LOG" title="FORMAÇÃO" />
     <Reveal delay={.1} scale>
-      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA</p><div className="education-card__line"><span>Formatura prevista</span><span>JULHO/2027</span></div></article>
+      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA</p><div className="education-card__line"><span>Semestre atual</span><span>9º</span></div><div className="education-card__line"><span>Formatura prevista</span><span>JULHO/2027</span></div></article>
     </Reveal>
   </section>
 }

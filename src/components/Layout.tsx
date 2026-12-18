@@ -62,7 +62,7 @@ function JcTerminal({ open, close }: { open: boolean; close: () => void }) {
     whoami: () => [
       { type: 'output', text: 'juliocso / Júlio César Sousa Oliveira' },
       { type: 'output', text: 'Cargo: Backend Java Developer (júnior / trainee)' },
-      { type: 'output', text: 'Formação: Engenharia da Computação, formatura em jul/2027' },
+      { type: 'output', text: 'Formação: Engenharia da Computação, 9º semestre, formatura em jul/2027' },
       { type: 'output', text: 'Local: Brasília, DF' },
       { type: 'output', text: 'Status: disponível para vagas júnior e trainee' },
     ],
@@ -242,7 +242,8 @@ const zoroReplies: { keys: string[]; text: string }[] = [
   { keys: ['stack', 'tecnologia', 'skill'], text: 'Backend: Java, Spring Boot, APIs REST, OAuth2, PostgreSQL/Supabase, Redis. Automação e IA: n8n, webhooks, LLMs, MCP. Infra: Docker, Linux, Nginx, Oracle Cloud.' },
   { keys: ['expojud', 'lume', 'evento'], text: 'Em outubro de 2026 o Júlio representou a Defensoria Pública do DF na ExpoJud, em Brasília, e apresentou o Lume nos três dias. O Lume é a plataforma de IA jurídica da Defensoria; a parte dele foi o resumo de processos em fila, feito em dupla.' },
   { keys: ['experi', 'estágio', 'estagio', 'dpdf', 'defensoria'], text: 'Hoje estagia na Defensoria Pública do DF (desde fev/2026): desenvolveu em Java o Nebula, que reduziu o cadastro de atendimentos de ~30 para até 10 minutos, e integrações com n8n, WhatsApp e LLMs. Antes: TST (suporte e redes) e B2G (robôs de lance em licitações, em Python e Java).' },
-  { keys: ['vaga', 'trabalho', 'work', 'contrat', 'disponível', 'disponivel'], text: 'Sim! Busca vaga júnior ou trainee em backend Java, automação e integrações. Formatura em julho de 2027. Aceita presencial em Brasília, híbrido ou remoto.' },
+  { keys: ['vaga', 'trabalho', 'work', 'contrat', 'disponível', 'disponivel'], text: 'Sim! Busca vaga júnior ou trainee em backend Java, automação e integrações. Está no 9º semestre de Engenharia da Computação, com formatura em julho de 2027. Aceita presencial em Brasília, híbrido ou remoto.' },
+  { keys: ['faculdade', 'formação', 'formacao', 'curso', 'semestre', 'uniceub'], text: 'Engenharia da Computação no UniCEUB, em Brasília. Está no 9º semestre, com formatura prevista para julho de 2027.' },
   { keys: ['contato', 'email', 'e-mail', 'contact'], text: 'E-mail: jc.nizuu@gmail.com · LinkedIn: linkedin.com/in/juli0cso · ou o formulário na seção de contato ↓' },
   { keys: ['zoro', 'quem é você', 'quem e voce'], text: '"Quando decidi seguir meu sonho, já tinha deixado minha vida para trás." Sou o ZORO, o guardião deste portfólio. Pergunte sobre projetos, stack, experiência, ExpoJud ou vagas.' },
 ]
