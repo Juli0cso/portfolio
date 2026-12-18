@@ -1007,7 +1007,7 @@ button.project__live-cta { cursor: none; }
 
 /* ===== Cards de projeto com tamanho fixo e imagem inteira ===== */
 @media (min-width: 901px) {
-  .project { height: 760px; display: flex; flex-direction: column; }
+  .project { height: 800px; display: flex; flex-direction: column; }
   .project__head, .project > .metrics, .project__controls { flex-shrink: 0; }
   .project__body { flex: 1; min-height: 0; height: auto; }
   .project__image { min-height: 0; height: 100%; }
