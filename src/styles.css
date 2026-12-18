@@ -986,3 +986,6 @@ button.project__live-cta { cursor: none; }
 .lume__module-top em { color: var(--muted); font: 600 10px/1 var(--mono); font-style: normal; letter-spacing: .14em; }
 @media (max-width: 900px) { .lume__head { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .lume__mine-label i { animation: none; } }
+
+/* Capas em SVG (diagramas) não podem ser cortadas nas laterais. */
+.project__image img[src$=".svg"] { object-fit: contain; background: #111; }
