@@ -74,7 +74,6 @@ export function Hero() {
       <h1 className="hero-enter"><DecodeText text="JÚLIO CÉSAR" /><span className="hero__surname">SOUSA OLIVEIRA</span></h1>
       <h2 className="hero-enter"><RotatingText words={['BACKEND JAVA DEVELOPER', 'AUTOMAÇÃO & INTEGRAÇÕES', 'DEVOPS JR']} /></h2>
       <p className="hero__summary hero-enter">Estudante de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada.</p>
-      <a className="event-hook hero-enter" href="#eventos"><i aria-hidden="true" /> Apresentei o Lume na ExpoJud 2026 <b aria-hidden="true">→</b></a>
       <div className="status-row hero-enter">
         <span><i><b /></i> STATUS: OPEN_TO_WORK</span>
         <span>JÚNIOR · TRAINEE</span>
