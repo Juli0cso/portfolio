@@ -120,7 +120,7 @@ const skillLabels: Record<string, [string, string, number]> = {
   'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Redes: ['INFRASTRUCTURE', 'BASE', 2], TypeScript: ['LANGUAGE', 'EM PRODUÇÃO', 3], Tailwind: ['STYLING', 'EM PRODUÇÃO', 3], Figma: ['DESIGN', 'FAMILIAR', 2],
   'C / C++': ['LANGUAGE', 'FACULDADE', 2], MongoDB: ['DATABASE', 'ESTUDEI', 1], Firebase: ['CLOUD', 'ESTUDEI', 1], Vercel: ['DEPLOYMENT', 'USO PONTUAL', 2], AWS: ['CLOUD', 'INTERMEDIÁRIO', 3], 'Google Cloud': ['CLOUD', 'ESTUDEI', 1], Azure: ['CLOUD', 'ESTUDEI', 1],
   'C#': ['LANGUAGE', 'FAMILIAR', 2], '.NET': ['FRAMEWORK', 'FAMILIAR', 2], PocketBase: ['DATABASE', 'EM PRODUÇÃO', 3], SOAP: ['INTEGRATION', 'EM PRODUÇÃO', 2],
-  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3], 'Transcrição de áudio': ['SPEECH TO TEXT', 'EM PRODUÇÃO', 3], 'Bots de RPA': ['AUTOMATION', 'EM PRODUÇÃO', 3], 'Telegram Bot API': ['MESSAGING', 'EM PRODUÇÃO', 3], 'Teams / Outlook': ['INTEGRATION', 'EM PRODUÇÃO', 2],
+  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3],
   'Power BI': ['DATA TOOL', 'ESTUDEI', 1], Cibersegurança: ['CYBERSEC', 'BASE', 1], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2], 'Sensor ultrassônico': ['SENSOR', 'FACULDADE', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4],
 }
 
