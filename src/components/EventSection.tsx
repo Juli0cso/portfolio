@@ -158,8 +158,10 @@ export function EventSection({ event, index }: { event: PortfolioEvent; index: s
       <p className="sr-only">{event.companies.join(', ')} e outras empresas de tecnologia.</p>
       <div className="marquee" aria-hidden="true">
         <div className="marquee__track">
+          {/* Duas metades idênticas, cada uma com a lista repetida 3x: a faixa
+              anda -50% e recomeça sem emenda, mesmo em tela larga. */}
           {[0, 1].map((copy) => <span className="marquee__group" key={copy}>
-            {event.companies.map((company) => <span key={company}>{company}<b>·</b></span>)}
+            {[0, 1, 2].flatMap((round) => event.companies.map((company) => <span key={`${round}-${company}`}>{company}<b>·</b></span>))}
           </span>)}
         </div>
       </div>

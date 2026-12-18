@@ -800,7 +800,7 @@ button.project__live-cta { cursor: none; }
 .event__companies { display: flex; align-items: center; gap: 24px; margin-top: 44px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .event__companies-label { flex-shrink: 0; color: var(--red); font: 700 11px/1 var(--mono); letter-spacing: .14em; }
 .marquee { position: relative; flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee__track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee__track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__group { display: flex; }
 .marquee__group span { display: inline-flex; align-items: center; color: var(--light); font: 800 clamp(18px, 2vw, 26px)/1 var(--sans); letter-spacing: -.02em; white-space: nowrap; }
@@ -855,5 +855,16 @@ button.project__live-cta { cursor: none; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee__track { animation: none; width: auto; justify-content: center; }
   .marquee__group + .marquee__group { display: none; }
+  .marquee__group > span:nth-child(n+6) { display: none; }
   .marquee__group { flex-wrap: wrap; justify-content: center; row-gap: 10px; }
 }
+
+/* ─── Conteúdo pré-renderizado (antes do JS carregar / sem JS) ───
+   Legível e sóbrio; some assim que o React assume o #root. */
+.prerender { max-width: 760px; margin: 0 auto; padding: 48px 24px 96px; font: 400 16px/1.65 var(--sans); }
+.prerender, .prerender * { cursor: auto; }
+.prerender h1 { margin: 24px 0 8px; font: 900 44px/1 var(--sans); letter-spacing: -.04em; }
+.prerender h2 { margin: 48px 0 12px; font: 800 26px/1.15 var(--sans); }
+.prerender h3 { margin: 24px 0 6px; font: 700 18px/1.3 var(--sans); }
+.prerender a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.prerender nav { font: 500 13px/1.8 var(--mono); }
