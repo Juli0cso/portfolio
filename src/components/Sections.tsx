@@ -96,11 +96,11 @@ export function Hero() {
 export function Skills() {
   const tabs: { key: 'all' | SkillCategory; label: string }[] = [
     { key: 'all', label: 'TODAS' }, { key: 'backend', label: 'BACKEND & DADOS' }, { key: 'automacao', label: 'AUTOMAÇÃO & IA' },
-    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND' },
+    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'outros', label: 'OUTROS & ESTUDOS' },
   ]
   const [tab, setTab] = useState<'all' | SkillCategory>('all')
   const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => skill.category === tab), [tab])
-  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="O que eu uso no dia a dia, em produção ou em projeto real." />
+  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="Os quatro primeiros grupos são o que eu uso em produção. Em Outros & Estudos fica o que estudei ou usei em projetos da faculdade; o nível de cada um aparece ao passar o mouse." />
     <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
     {/* A key troca junto com o filtro: a grade remonta e os cards entram de novo
         em sequência (fade + leve escala), em vez de pular de posição. */}
@@ -116,6 +116,10 @@ const skillLabels: Record<string, [string, string, number]> = {
   n8n: ['AUTOMATION', 'USO DIÁRIO', 5], Webhooks: ['INTEGRATION', 'USO DIÁRIO', 4], LLMs: ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 4], MCP: ['AI TOOLING', 'EM PRODUÇÃO', 3], RAG: ['AI RETRIEVAL', 'PROTÓTIPO', 2], 'Chatwoot / Typebot': ['CHATBOT', 'EM PRODUÇÃO', 3],
   Docker: ['CONTAINERS', 'USO DIÁRIO', 4], 'Linux / CLI': ['OPERATING SYSTEM', 'USO DIÁRIO', 3], Bash: ['SHELL', 'INTERMEDIÁRIO', 3], Nginx: ['WEB SERVER', 'EM PRODUÇÃO', 3], 'Oracle Cloud': ['CLOUD', 'EM PRODUÇÃO', 3], 'Git / GitHub': ['VCS', 'USO DIÁRIO', 3],
   React: ['LIBRARY', 'EM PRODUÇÃO', 3], JavaScript: ['LANGUAGE', 'USO DIÁRIO', 3], 'HTML / CSS': ['MARKUP', 'INTERMEDIÁRIO', 3],
+  'Spring Data JPA': ['PERSISTENCE', 'EM PRODUÇÃO', 3], SQL: ['DATABASE', 'USO DIÁRIO', 3], POO: ['PARADIGM', 'INTERMEDIÁRIO', 3], 'Web Scraping': ['AUTOMATION', 'INTERMEDIÁRIO', 3],
+  'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Redes: ['INFRASTRUCTURE', 'BASE', 2], TypeScript: ['LANGUAGE', 'EM PRODUÇÃO', 3], Tailwind: ['STYLING', 'EM PRODUÇÃO', 3], Figma: ['DESIGN', 'FAMILIAR', 2],
+  'C / C++': ['LANGUAGE', 'FACULDADE', 2], MongoDB: ['DATABASE', 'ESTUDEI', 1], Firebase: ['CLOUD', 'ESTUDEI', 1], Vercel: ['DEPLOYMENT', 'USO PONTUAL', 2], AWS: ['CLOUD', 'CURSO', 1], 'Google Cloud': ['CLOUD', 'ESTUDEI', 1], Azure: ['CLOUD', 'ESTUDEI', 1],
+  'Power BI': ['DATA TOOL', 'ESTUDEI', 1], Cibersegurança: ['CYBERSEC', 'BASE', 1], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2], 'Sensor ultrassônico': ['SENSOR', 'FACULDADE', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4],
 }
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {

@@ -1,12 +1,14 @@
 import { clubeSnippets, type CodeSnippet } from './clubeSnippets'
 import { n8nSnippets } from './n8nSnippets'
 
-export type SkillCategory = 'backend' | 'automacao' | 'infra' | 'frontend'
+export type SkillCategory = 'backend' | 'automacao' | 'infra' | 'frontend' | 'outros'
 export type Skill = { name: string; category: SkillCategory; icon: string; tone?: string }
 
-/* Grade enxuta, em quatro grupos: para vaga júnior, ~20 itens que eu uso de
-   verdade dizem mais que 40 dispersos. Idiomas ficam fora da grade (ver
-   `languages`). */
+/* Quatro grupos principais com o que eu uso de verdade, e um quinto ("outros &
+   estudos") com o que estudei, usei pouco ou faz parte da faculdade e do
+   suporte. O nível de cada um aparece no tooltip (ver skillLabels em
+   Sections.tsx), para nunca parecer domínio do que foi só curso. Idiomas ficam
+   fora da grade (ver `languages`). */
 export const skills: Skill[] = [
   { name: 'Java', category: 'backend', icon: 'devicon-java-plain', tone: '#e44d26' },
   { name: 'Spring Boot', category: 'backend', icon: 'devicon-spring-original', tone: '#6db33f' },
@@ -16,6 +18,10 @@ export const skills: Skill[] = [
   { name: 'Supabase', category: 'backend', icon: 'devicon-supabase-plain', tone: '#3ecf8e' },
   { name: 'Redis', category: 'backend', icon: 'devicon-redis-plain', tone: '#dc382d' },
   { name: 'Python', category: 'backend', icon: 'devicon-python-plain', tone: '#3776ab' },
+  { name: 'Spring Data JPA', category: 'backend', icon: 'JPA', tone: '#6db33f' },
+  { name: 'SQL', category: 'backend', icon: 'SQL', tone: '#336791' },
+  { name: 'POO', category: 'backend', icon: '⌘', tone: '#ff3333' },
+  { name: 'Web Scraping', category: 'backend', icon: 'WS', tone: '#ff3333' },
   { name: 'JUnit / Testes', category: 'backend', icon: 'JU', tone: '#25a162' },
   { name: 'n8n', category: 'automacao', icon: 'N8N', tone: '#ff6d5a' },
   { name: 'Webhooks', category: 'automacao', icon: 'WH', tone: '#ff3333' },
@@ -23,15 +29,34 @@ export const skills: Skill[] = [
   { name: 'MCP', category: 'automacao', icon: 'MCP', tone: '#7c3aed' },
   { name: 'RAG', category: 'automacao', icon: 'RAG', tone: '#7c3aed' },
   { name: 'Chatwoot / Typebot', category: 'automacao', icon: 'CW', tone: '#1f93ff' },
+  { name: 'IA Generativa', category: 'automacao', icon: 'AI', tone: '#7c3aed' },
   { name: 'Docker', category: 'infra', icon: 'devicon-docker-plain', tone: '#2496ed' },
   { name: 'Linux / CLI', category: 'infra', icon: 'devicon-linux-plain', tone: '#111' },
   { name: 'Bash', category: 'infra', icon: 'devicon-bash-plain', tone: '#4eaa25' },
   { name: 'Nginx', category: 'infra', icon: 'devicon-nginx-original', tone: '#009639' },
   { name: 'Oracle Cloud', category: 'infra', icon: 'devicon-oracle-original', tone: '#f80000' },
   { name: 'Git / GitHub', category: 'infra', icon: 'devicon-git-plain', tone: '#f05032' },
+  { name: 'Redes', category: 'infra', icon: 'NET', tone: '#0a66c2' },
   { name: 'React', category: 'frontend', icon: 'devicon-react-original', tone: '#149eca' },
   { name: 'JavaScript', category: 'frontend', icon: 'devicon-javascript-plain', tone: '#d5b900' },
+  { name: 'TypeScript', category: 'frontend', icon: 'devicon-typescript-plain', tone: '#3178c6' },
   { name: 'HTML / CSS', category: 'frontend', icon: 'devicon-html5-plain', tone: '#e34f26' },
+  { name: 'Tailwind', category: 'frontend', icon: 'devicon-tailwindcss-original', tone: '#06b6d4' },
+  { name: 'Figma', category: 'frontend', icon: 'devicon-figma-plain', tone: '#a259ff' },
+  { name: 'C / C++', category: 'outros', icon: 'devicon-cplusplus-plain', tone: '#00599c' },
+  { name: 'MongoDB', category: 'outros', icon: 'devicon-mongodb-plain', tone: '#47a248' },
+  { name: 'Firebase', category: 'outros', icon: 'devicon-firebase-plain', tone: '#ffca28' },
+  { name: 'Vercel', category: 'outros', icon: 'devicon-vercel-original', tone: '#111' },
+  { name: 'AWS', category: 'outros', icon: 'devicon-amazonwebservices-plain-wordmark', tone: '#ff9900' },
+  { name: 'Google Cloud', category: 'outros', icon: 'devicon-googlecloud-plain', tone: '#4285f4' },
+  { name: 'Azure', category: 'outros', icon: 'devicon-azure-plain', tone: '#0078d4' },
+  { name: 'Power BI', category: 'outros', icon: 'BI', tone: '#d4a900' },
+  { name: 'Cibersegurança', category: 'outros', icon: 'SEC', tone: '#111' },
+  { name: 'Arduino', category: 'outros', icon: 'devicon-arduino-plain', tone: '#00878f' },
+  { name: 'ESP32 / CAM', category: 'outros', icon: 'ESP', tone: '#ff3333' },
+  { name: 'Eletrônica', category: 'outros', icon: 'HW', tone: '#f59e0b' },
+  { name: 'Sensor ultrassônico', category: 'outros', icon: 'IO', tone: '#0ea5e9' },
+  { name: 'Manutenção de PCs', category: 'outros', icon: 'PC', tone: '#111' },
 ]
 
 export const languages = ['Português · nativo', 'Espanhol · avançado', 'Inglês · intermediário']
