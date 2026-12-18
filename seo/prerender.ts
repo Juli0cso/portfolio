@@ -26,7 +26,7 @@ export const SITE = {
 }
 
 export function prerenderContent() {
-  const skillGroups: [string, string][] = [['backend', 'Backend & Dados'], ['automacao', 'Automação & IA'], ['infra', 'Infra & DevOps'], ['frontend', 'Frontend & Design'], ['outros', 'Outros & estudos']]
+  const skillGroups: [string, string][] = [['backend', 'Backend & Dados'], ['automacao', 'Automação & IA'], ['infra', 'Infra & DevOps'], ['frontend', 'Frontend & Design'], ['outros', 'IoT, hardware e outros']]
   return `<div class="prerender">
 <header><p><strong>${esc(SITE.name)}</strong></p>
 <nav><a href="#skills">Skills</a> · <a href="#projects">Projetos</a> · <a href="#experience">Experiência</a> · <a href="#eventos">Eventos</a> · <a href="#certificates">Certificados</a> · <a href="#contact">Contato</a> · <a href="/curriculo-julio-cesar.pdf">Currículo (PDF)</a></nav></header>

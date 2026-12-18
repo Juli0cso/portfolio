@@ -96,11 +96,11 @@ export function Hero() {
 export function Skills() {
   const tabs: { key: 'all' | SkillCategory; label: string }[] = [
     { key: 'all', label: 'TODAS' }, { key: 'backend', label: 'BACKEND & DADOS' }, { key: 'automacao', label: 'AUTOMAÇÃO & IA' },
-    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'outros', label: 'OUTROS & ESTUDOS' },
+    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'outros', label: 'IOT, HARDWARE & OUTROS' },
   ]
   const [tab, setTab] = useState<'all' | SkillCategory>('all')
   const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => skill.category === tab), [tab])
-  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="Os quatro primeiros grupos são o que eu uso em produção. Em Outros & Estudos fica o que estudei ou usei em projetos da faculdade; o nível de cada um aparece ao passar o mouse." />
+  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="Os quatro primeiros grupos são o que eu uso em produção. Em IoT, Hardware & Outros fica o que usei na faculdade e no suporte. Passe o mouse para ver o nível de cada uma." />
     <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
     {/* A key troca junto com o filtro: a grade remonta e os cards entram de novo
         em sequência (fade + leve escala), em vez de pular de posição. */}
@@ -119,6 +119,8 @@ const skillLabels: Record<string, [string, string, number]> = {
   'Spring Data JPA': ['PERSISTENCE', 'EM PRODUÇÃO', 3], SQL: ['DATABASE', 'USO DIÁRIO', 3], POO: ['PARADIGM', 'INTERMEDIÁRIO', 3], 'Web Scraping': ['AUTOMATION', 'INTERMEDIÁRIO', 3],
   'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Redes: ['INFRASTRUCTURE', 'BASE', 2], TypeScript: ['LANGUAGE', 'EM PRODUÇÃO', 3], Tailwind: ['STYLING', 'EM PRODUÇÃO', 3], Figma: ['DESIGN', 'FAMILIAR', 2],
   'C / C++': ['LANGUAGE', 'FACULDADE', 2], MongoDB: ['DATABASE', 'ESTUDEI', 1], Firebase: ['CLOUD', 'ESTUDEI', 1], Vercel: ['DEPLOYMENT', 'USO PONTUAL', 2], AWS: ['CLOUD', 'CURSO', 1], 'Google Cloud': ['CLOUD', 'ESTUDEI', 1], Azure: ['CLOUD', 'ESTUDEI', 1],
+  'C#': ['LANGUAGE', 'FAMILIAR', 2], '.NET': ['FRAMEWORK', 'FAMILIAR', 2], PocketBase: ['DATABASE', 'EM PRODUÇÃO', 3], SOAP: ['INTEGRATION', 'EM PRODUÇÃO', 2],
+  'Agentes de IA': ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 3], 'Claude / Codex': ['AI CODING', 'USO DIÁRIO', 4], 'Azure OpenAI': ['LLM API', 'EM PRODUÇÃO', 3], 'Transcrição de áudio': ['SPEECH TO TEXT', 'EM PRODUÇÃO', 3], 'Bots de RPA': ['AUTOMATION', 'EM PRODUÇÃO', 3], 'Telegram Bot API': ['MESSAGING', 'EM PRODUÇÃO', 3], 'Teams / Outlook': ['INTEGRATION', 'EM PRODUÇÃO', 2],
   'Power BI': ['DATA TOOL', 'ESTUDEI', 1], Cibersegurança: ['CYBERSEC', 'BASE', 1], Arduino: ['HARDWARE', 'FACULDADE', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'FACULDADE', 3], Eletrônica: ['HARDWARE', 'FACULDADE', 2], 'Sensor ultrassônico': ['SENSOR', 'FACULDADE', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4],
 }
 
