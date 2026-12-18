@@ -946,8 +946,8 @@ button.project__live-cta { cursor: none; }
 .journey__progress { position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
 .journey__progress i { display: block; width: 100%; background: var(--red); }
 @media (max-width: 900px) {
-  .journey-pin { height: auto; }
-  .journey-pin > .journey { position: relative; top: auto; }
+  .journey-pin { height: auto; margin-top: 0; }
+  .journey-pin > .journey { position: relative; top: auto; height: auto; padding-top: 0; }
   .journey-pin .journey__frame { height: auto; }
   .journey__viewport { height: auto; overflow: visible; }
 }
