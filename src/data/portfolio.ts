@@ -1,47 +1,47 @@
 import { clubeSnippets, type CodeSnippet } from './clubeSnippets'
 import { n8nSnippets } from './n8nSnippets'
 
-export type Skill = { name: string; category: string; icon: string; tone?: string }
+export type SkillCategory = 'backend' | 'automacao' | 'infra' | 'frontend'
+export type Skill = { name: string; category: SkillCategory; icon: string; tone?: string }
 
+/* Grade enxuta, em quatro grupos: para vaga júnior, ~20 itens que eu uso de
+   verdade dizem mais que 40 dispersos. Idiomas ficam fora da grade (ver
+   `languages`). */
 export const skills: Skill[] = [
   { name: 'Java', category: 'backend', icon: 'devicon-java-plain', tone: '#e44d26' },
   { name: 'Spring Boot', category: 'backend', icon: 'devicon-spring-original', tone: '#6db33f' },
-  { name: 'Python', category: 'backend', icon: 'devicon-python-plain', tone: '#3776ab' },
-  { name: 'C / C++', category: 'backend', icon: 'devicon-cplusplus-plain', tone: '#00599c' },
-  { name: 'POO', category: 'backend', icon: '⌘', tone: '#ff3333' },
   { name: 'APIs REST', category: 'backend', icon: 'API', tone: '#ff3333' },
-  { name: 'Web Scraping', category: 'backend', icon: 'WS', tone: '#ff3333' },
-  { name: 'SQL', category: 'backend', icon: 'devicon-mysql-original', tone: '#4479a1' },
-  { name: 'MongoDB', category: 'backend', icon: 'devicon-mongodb-plain', tone: '#47a248' },
+  { name: 'OAuth2', category: 'backend', icon: 'OA', tone: '#ff3333' },
+  { name: 'PostgreSQL', category: 'backend', icon: 'devicon-postgresql-plain', tone: '#336791' },
+  { name: 'Supabase', category: 'backend', icon: 'devicon-supabase-plain', tone: '#3ecf8e' },
   { name: 'Redis', category: 'backend', icon: 'devicon-redis-plain', tone: '#dc382d' },
-  { name: 'JavaScript', category: 'frontend', icon: 'devicon-javascript-plain', tone: '#d5b900' },
-  { name: 'HTML', category: 'frontend', icon: 'devicon-html5-plain', tone: '#e34f26' },
-  { name: 'CSS', category: 'frontend', icon: 'devicon-css3-plain', tone: '#1572b6' },
+  { name: 'Python', category: 'backend', icon: 'devicon-python-plain', tone: '#3776ab' },
+  { name: 'JUnit / Testes', category: 'backend', icon: 'JU', tone: '#25a162' },
+  { name: 'n8n', category: 'automacao', icon: 'N8N', tone: '#ff6d5a' },
+  { name: 'Webhooks', category: 'automacao', icon: 'WH', tone: '#ff3333' },
+  { name: 'LLMs', category: 'automacao', icon: 'LLM', tone: '#7c3aed' },
+  { name: 'MCP', category: 'automacao', icon: 'MCP', tone: '#7c3aed' },
+  { name: 'RAG', category: 'automacao', icon: 'RAG', tone: '#7c3aed' },
+  { name: 'Chatwoot / Typebot', category: 'automacao', icon: 'CW', tone: '#1f93ff' },
+  { name: 'Docker', category: 'infra', icon: 'devicon-docker-plain', tone: '#2496ed' },
+  { name: 'Linux / CLI', category: 'infra', icon: 'devicon-linux-plain', tone: '#111' },
+  { name: 'Bash', category: 'infra', icon: 'devicon-bash-plain', tone: '#4eaa25' },
+  { name: 'Nginx', category: 'infra', icon: 'devicon-nginx-original', tone: '#009639' },
+  { name: 'Oracle Cloud', category: 'infra', icon: 'devicon-oracle-original', tone: '#f80000' },
+  { name: 'Git / GitHub', category: 'infra', icon: 'devicon-git-plain', tone: '#f05032' },
   { name: 'React', category: 'frontend', icon: 'devicon-react-original', tone: '#149eca' },
-  { name: 'Figma', category: 'frontend', icon: 'devicon-figma-plain', tone: '#a259ff' },
-  { name: 'Git', category: 'tools', icon: 'devicon-git-plain', tone: '#f05032' },
-  { name: 'GitHub', category: 'tools', icon: 'devicon-github-original', tone: '#181717' },
-  { name: 'Docker', category: 'tools', icon: 'devicon-docker-plain', tone: '#2496ed' },
-  { name: 'Linux / CLI', category: 'tools', icon: 'devicon-linux-plain', tone: '#111' },
-  { name: 'Bash', category: 'tools', icon: 'devicon-bash-plain', tone: '#4eaa25' },
-  { name: 'n8n', category: 'tools', icon: 'N8N', tone: '#ff6d5a' },
-  { name: 'Redes', category: 'tools', icon: 'NET', tone: '#0a66c2' },
-  { name: 'Cibersegurança', category: 'tools', icon: 'SEC', tone: '#111' },
-  { name: 'Security', category: 'tools', icon: 'SHD', tone: '#ff3333' },
-  { name: 'Vercel', category: 'tools', icon: 'devicon-vercel-original', tone: '#111' },
-  { name: 'Firebase', category: 'tools', icon: 'devicon-firebase-plain', tone: '#ffca28' },
-  { name: 'Google Cloud', category: 'tools', icon: 'devicon-googlecloud-plain', tone: '#4285f4' },
-  { name: 'Azure', category: 'tools', icon: 'devicon-azure-plain', tone: '#0078d4' },
-  { name: 'IA Generativa', category: 'other', icon: 'LLM', tone: '#7c3aed' },
-  { name: 'Arduino', category: 'other', icon: 'devicon-arduino-plain', tone: '#00878f' },
-  { name: 'ESP32 / CAM', category: 'other', icon: 'ESP', tone: '#ff3333' },
-  { name: 'Eletrônica', category: 'other', icon: 'HW', tone: '#f59e0b' },
-  { name: 'Sensor ultrassônico', category: 'other', icon: 'IO', tone: '#0ea5e9' },
-  { name: 'Manutenção de PCs', category: 'other', icon: 'PC', tone: '#111' },
-  { name: 'Power BI', category: 'other', icon: 'BI', tone: '#d4a900' },
-  { name: 'Inglês · Intermediário', category: 'other', icon: 'EN', tone: '#2563eb' },
-  { name: 'Espanhol · Avançado', category: 'other', icon: 'ES', tone: '#dc2626' },
+  { name: 'JavaScript', category: 'frontend', icon: 'devicon-javascript-plain', tone: '#d5b900' },
+  { name: 'HTML / CSS', category: 'frontend', icon: 'devicon-html5-plain', tone: '#e34f26' },
 ]
+
+export const languages = ['Português · nativo', 'Espanhol · avançado', 'Inglês · intermediário']
+
+export type Metric = {
+  /** Valor exibido. Quando `count` existe, o número anima de 0 até ele. */
+  value: string
+  label: string
+  count?: number
+}
 
 export type Project = {
   index: string
@@ -58,14 +58,24 @@ export type Project = {
   extraLinks?: { label: string; href: string }[]
   /** Trechos de código exibidos no visualizador. Curados e revisados à mão. */
   codeSnippets?: CodeSnippet[]
+  /** Faixa de provas concretas no topo do card. */
+  metrics?: Metric[]
+  /** Selo para projetos sem link público (ex.: trabalho institucional). */
+  badge?: string
 }
 
 export const projects: Project[] = [
   {
     index: '01', title: 'Clube da Economia',
     description: 'Plataforma de garimpo de promoções em produção: o n8n coleta os anúncios, uma API REST em Spring Boot valida e guarda o histórico em Postgres, e a mesma oferta sai na vitrine em React e no canal do Telegram.',
-    tags: ['EM PRODUÇÃO', 'SPRING BOOT', 'JAVA', 'POSTGRES', 'DOCKER', 'N8N'], image: '/api/placeholder/project-clube.svg',
-    highlights: ['API REST com integração OAuth ao Mercado Livre', 'Webhook autenticado recebendo as ofertas do n8n', 'Histórico auditado por trigger no banco', 'Publicação automática no canal do Telegram'],
+    tags: ['EM PRODUÇÃO', 'JAVA 17', 'SPRING BOOT', 'POSTGRESQL', 'DOCKER', 'N8N'], image: '/api/placeholder/project-clube.svg',
+    highlights: ['API REST com integração OAuth2 à API oficial do Mercado Livre', 'Webhook autenticado recebendo as ofertas do n8n', 'Histórico de preços auditado por trigger no banco', 'Publicação automática no canal do Telegram'],
+    metrics: [
+      { value: '37', count: 37, label: 'testes automatizados' },
+      { value: 'jun/2026', label: 'em produção desde' },
+      { value: 'Oracle Cloud', label: 'VPS + Nginx + Docker' },
+      { value: 'OAuth2', label: 'API do Mercado Livre' },
+    ],
     link: 'https://clubedaeconomia.tech/',
     linkLabel: 'TELA CHEIA',
     extraLinks: [{ label: 'VER CANAL', href: 'https://t.me/ClubDeconomia' }],
@@ -77,6 +87,13 @@ export const projects: Project[] = [
     tags: ['EM PRODUÇÃO', 'N8N', 'AUTOMAÇÃO', 'REDIS', 'SUPABASE'], image: '/api/placeholder/n8n-editor.png',
     highlights: ['Parser duplo para os dois layouts do Mercado Livre', 'Coleta em lote com sessão reaproveitada no Redis', 'Publicação sorteada em janela de horário útil', 'Retomada por estado: cada etapa reprocessa sozinha'],
     codeSnippets: n8nSnippets,
+  },
+  {
+    index: '03', title: 'Chatbot de atendimento com IA',
+    description: 'Atendimento por WhatsApp em que o bot faz a triagem e passa a conversa para uma pessoa quando precisa. A integração por API e webhooks cadastra o atendimento no sistema interno sozinha, e automações com LLM transcrevem áudios e resumem documentos.',
+    tags: ['PROJETO PROFISSIONAL', 'CHATWOOT', 'TYPEBOT', 'N8N', 'LLM', 'WEBHOOKS'], image: '/api/placeholder/project-chatbot.svg',
+    badge: 'PROJETO PROFISSIONAL',
+    highlights: ['Bot no WhatsApp com passagem para atendente humano', 'Cadastro automático do atendimento via API REST', 'Transcrição de áudio e resumo com LLM', 'Código não público: projeto institucional'],
   },
 ]
 
@@ -148,17 +165,36 @@ export const certificates = [
     tags: ['HARDWARE', 'SISTEMAS', 'SUPORTE'],
   },
 ]
-export const experiences = [
+export type Experience = {
+  role: string
+  company: string
+  date: string
+  status: string
+  tone: string
+  current?: boolean
+  items: string[]
+  link?: { label: string; href: string }
+}
+
+export const experiences: Experience[] = [
   {
-    role: 'Estagiário de Desenvolvimento Backend Java e DevOps', company: 'Defensoria Pública do Distrito Federal (DPDF)', date: '15/02/2026 — ATUAL', status: 'CURRENT', tone: '#22c55e',
-    items: ['Desenvolvimento de sistemas e rotinas corporativas com Java estruturado e Spring Boot.', 'Criação, gerenciamento e automação de APIs, microsserviços e fluxos integrados a bancos SQL.', 'Automação de fluxos de trabalho e infraestrutura ágil utilizando n8n.', 'Uso de terminal Linux/CLI e scripts no suporte à operação.'],
+    role: 'Estagiário de Desenvolvimento Backend Java e DevOps', company: 'Defensoria Pública do Distrito Federal (DPDF)', date: 'FEV/2026 — ATUAL', status: 'ATUAL', tone: '#ff3333', current: true,
+    items: [
+      'Desenvolvimento em Java do Nebula, aplicação desktop usada no atendimento ao público, integrada via n8n à API REST do sistema de atendimento da Defensoria (equipe de 5 pessoas).',
+      'Redução do tempo de cadastro de atendimentos de cerca de 30 para até 10 minutos.',
+      'Integração do atendimento por WhatsApp (Chatwoot + Typebot) via API e webhooks.',
+      'Automações com LLMs (transcrição de áudios e resumos), servidor MCP e protótipo de RAG.',
+      'Parte do time que desenvolve o Lume, plataforma de IA jurídica da Defensoria (resumo de processos em fila), apresentada na ExpoJud 2026.',
+      'Correção de bug no roteamento de atendimentos entre unidades.',
+    ],
+    link: { label: 'VER A EXPOJUD 2026', href: '#eventos' },
   },
   {
-    role: 'Estagiário de TI', company: 'Tribunal Superior do Trabalho (TST)', date: '07/01/2026 — 10/02/2026', status: 'TST', tone: '#a855f7',
-    items: ['Auxílio em demandas de tecnologia, infraestrutura de redes e suporte técnico interno do tribunal.'],
+    role: 'Estagiário de TI', company: 'Tribunal Superior do Trabalho (TST)', date: 'JAN — FEV/2026', status: 'TST', tone: '#a855f7',
+    items: ['Suporte técnico interno e apoio em infraestrutura de redes.'],
   },
   {
-    role: 'Estagiário de Suporte de TI / Desenvolvimento', company: 'B2G', date: '01/2025 — 06/2025', status: 'B2G', tone: '#f59e0b',
-    items: ['Desenvolvimento de sistemas em Java e Python para soluções corporativas internas.', 'Suporte a usuários e resolução de problemas complexos de hardware e software.', 'Configuração de sistemas operacionais e atendimento remoto via chamados.'],
+    role: 'Estagiário de Suporte de TI e Desenvolvimento', company: 'B2G', date: 'JAN — JUN/2025', status: 'B2G', tone: '#f59e0b',
+    items: ['Robôs em Python e Java que davam lances automáticos em licitações públicas.', 'Suporte a usuários, configuração de sistemas e atendimento remoto via chamados.'],
   },
 ]

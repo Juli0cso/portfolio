@@ -5,11 +5,11 @@ import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
-import { certificates, experiences, projects, skills, type Skill } from '../data/portfolio'
+import { certificates, experiences, languages, projects, skills, type Skill, type SkillCategory } from '../data/portfolio'
 import type { CodeSnippet } from '../data/clubeSnippets'
 import { ArrowIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from './Icons'
 import { SectionHeading, REVEAL_SPRING, REVEAL_ROOT } from './Layout'
-import { DecodeText, Tilt, Typewriter } from './Effects'
+import { CountUp, DecodeText, RotatingText, Tilt } from './Effects'
 import { InteractiveCharacter } from './InteractiveCharacter'
 
 /* ─── Scroll reveal wrapper ──────────────────────────────────────────────── */
@@ -72,39 +72,50 @@ export function Hero() {
     <motion.div className="hero__content" style={{ y: contentY, opacity: heroOpacity }}>
       <p className="eyebrow hero-enter">// SYSTEM.INIT</p>
       <h1 className="hero-enter"><DecodeText text="JÚLIO CÉSAR" /><span className="hero__surname">SOUSA OLIVEIRA</span></h1>
-      <h2 className="hero-enter"><Typewriter words={['BACKEND JAVA', 'SPRING BOOT DEV', 'API ARCHITECT', 'DEVOPS & AUTOMATION']} /></h2>
-      <p className="hero__summary hero-enter">Estudante do 8º semestre de Engenharia da Computação, com foco em desenvolvimento Backend, Java, Spring Boot, APIs, automação e bancos de dados.</p>
-      <p className="code-comment hero-enter">/* Construindo integrações corporativas, explorando IA generativa e transformando problemas em software. */</p>
+      <h2 className="hero-enter"><RotatingText words={['BACKEND JAVA DEVELOPER', 'AUTOMAÇÃO & INTEGRAÇÕES', 'DEVOPS JR']} /></h2>
+      <p className="hero__summary hero-enter">Estudante de Engenharia da Computação (formatura em jul/2027), focado em backend Java, Spring Boot, APIs REST, automação com n8n e IA aplicada.</p>
+      <a className="event-hook hero-enter" href="#eventos"><i aria-hidden="true" /> Apresentei o Lume na ExpoJud 2026 <b aria-hidden="true">→</b></a>
       <div className="status-row hero-enter">
         <span><i><b /></i> STATUS: OPEN_TO_WORK</span>
+        <span>JÚNIOR · TRAINEE</span>
       </div>
       <div className="social-row hero-enter">
-        <a href="https://github.com/Juli0cso" target="_blank"><GithubIcon /> GITHUB</a>
-        <a href="https://www.linkedin.com/in/juli0cso/" target="_blank"><LinkedinIcon /> LINKEDIN</a>
+        <a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /> GITHUB</a>
+        <a href="https://www.linkedin.com/in/juli0cso/" target="_blank" rel="noreferrer"><LinkedinIcon /> LINKEDIN</a>
         <a href="mailto:jc.nizuu@gmail.com"><MailIcon /> E-MAIL</a>
       </div>
-      <div className="hero__actions hero-enter"><a className="btn btn--dark glitch-click" href="#projects">EXPLORE_PROJECTS</a><a className="btn btn--red glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank">VIEW_RESUME</a></div>
+      <div className="hero__actions hero-enter"><a className="btn btn--dark glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank" rel="noopener" download="curriculo-julio-cesar.pdf">VER CURRÍCULO</a><a className="btn btn--red glitch-click" href="#projects">PROJETOS</a></div>
       <div className="hero__location hero-enter"><span>SYS.LOC: BRASÍLIA, DF</span><span>LAT: 15.8128° S</span><span>LNG: 47.9294° W</span></div>
     </motion.div>
-    <motion.div className="hero__visual" style={{ y: visualY }}><InteractiveCharacter /><div className="hero__index">JC&nbsp; /&nbsp; 08</div></motion.div>
+    <motion.div className="hero__visual" style={{ y: visualY }}><InteractiveCharacter /><div className="hero__index">JC&nbsp; /&nbsp; DEV</div></motion.div>
     <a href="#skills" className="scroll-mark">SCROLL <i /></a>
   </section>
 }
 
 /* ─── Skills ─────────────────────────────────────────────────────────────── */
 export function Skills() {
-  const tabs = [{ key: 'all', label: 'ALL' }, { key: 'backend', label: 'BACKEND & DB' }, { key: 'frontend', label: 'FRONTEND & DESIGN' }, { key: 'tools', label: 'CLOUD & DEV TOOLS' }]
-  const [tab, setTab] = useState('all')
-  const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => tab === 'tools' ? ['tools', 'other'].includes(skill.category) : skill.category === tab), [tab])
-  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" />
-    <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
-    <div className="skill-grid">{filtered.map((skill, index) => <SkillCard skill={skill} index={index} key={skill.name} />)}</div>
+  const tabs: { key: 'all' | SkillCategory; label: string }[] = [
+    { key: 'all', label: 'TODAS' }, { key: 'backend', label: 'BACKEND & DADOS' }, { key: 'automacao', label: 'AUTOMAÇÃO & IA' },
+    { key: 'infra', label: 'INFRA & DEVOPS' }, { key: 'frontend', label: 'FRONTEND' },
+  ]
+  const [tab, setTab] = useState<'all' | SkillCategory>('all')
+  const filtered = useMemo(() => tab === 'all' ? skills : skills.filter((skill) => skill.category === tab), [tab])
+  return <section id="skills" className="section shell skills"><SectionHeading index="01" eyebrow="CAPABILITIES" title="SKILLS" description="O que eu uso no dia a dia, em produção ou em projeto real." />
+    <Reveal className="skill-tabs" delay={.1}>{tabs.map(({ key, label }) => <button className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)} key={key}>{label}</button>)}</Reveal>
+    {/* A key troca junto com o filtro: a grade remonta e os cards entram de novo
+        em sequência (fade + leve escala), em vez de pular de posição. */}
+    <div className="skill-grid" key={tab}>{filtered.map((skill, index) => <SkillCard skill={skill} index={index} key={skill.name} />)}</div>
+    <p className="skill-languages"><span>IDIOMAS</span>{languages.map((language) => <b key={language}>{language}</b>)}</p>
   </section>
 }
 
 /* ─── Skill card internals ───────────────────────────────────────────────── */
 const skillLabels: Record<string, [string, string, number]> = {
-  Java: ['LANGUAGE', 'FOCO PRINCIPAL', 4], 'Spring Boot': ['FRAMEWORK', 'INTERMEDIÁRIO', 3], Python: ['LANGUAGE', 'INTERMEDIÁRIO', 3], 'C / C++': ['LANGUAGE', 'FAMILIAR', 2], POO: ['PARADIGM', 'INTERMEDIÁRIO', 3], 'APIs REST': ['ARCHITECTURE', 'INTERMEDIÁRIO', 3], 'Web Scraping': ['AUTOMATION', 'INTERMEDIÁRIO', 3], SQL: ['DATABASE', 'INTERMEDIÁRIO', 3], MongoDB: ['DATABASE', 'FAMILIAR', 2], Redis: ['CACHING', 'FAMILIAR', 2], JavaScript: ['LANGUAGE', 'INTERMEDIÁRIO', 3], HTML: ['MARKUP', 'INTERMEDIÁRIO', 3], CSS: ['STYLING', 'INTERMEDIÁRIO', 3], React: ['LIBRARY', 'FAMILIAR', 2], Figma: ['DESIGN', 'FAMILIAR', 2], Git: ['VCS', 'INTERMEDIÁRIO', 3], GitHub: ['PLATFORM', 'INTERMEDIÁRIO', 3], Docker: ['DEV TOOLS', 'FAMILIAR', 2], 'Linux / CLI': ['OPERATING SYSTEM', 'INTERMEDIÁRIO', 3], Bash: ['SHELL', 'FAMILIAR', 2], n8n: ['AUTOMATION', 'INTERMEDIÁRIO', 3], Redes: ['INFRASTRUCTURE', 'INTERMEDIÁRIO', 3], Cibersegurança: ['CYBERSEC', 'FAMILIAR', 2], Security: ['CYBERSEC', 'FAMILIAR', 2], Vercel: ['DEPLOYMENT', 'FAMILIAR', 2], Firebase: ['CLOUD', 'FAMILIAR', 2], 'Google Cloud': ['CLOUD', 'FAMILIAR', 2], Azure: ['CLOUD', 'FAMILIAR', 2], 'IA Generativa': ['ARTIFICIAL INTELLIGENCE', 'USO PRÁTICO', 3], Arduino: ['HARDWARE', 'INTERMEDIÁRIO', 3], 'ESP32 / CAM': ['MICROCONTROLLER', 'INTERMEDIÁRIO', 3], Eletrônica: ['HARDWARE', 'INTERMEDIÁRIO', 3], 'Sensor ultrassônico': ['SENSOR', 'FAMILIAR', 2], 'Manutenção de PCs': ['HARDWARE', 'AVANÇADO', 4], 'Power BI': ['DATA TOOL', 'FAMILIAR', 2], 'Inglês · Intermediário': ['LANGUAGE', 'INTERMEDIÁRIO', 3], 'Espanhol · Avançado': ['LANGUAGE', 'AVANÇADO', 4],
+  Java: ['LANGUAGE', 'FOCO PRINCIPAL', 4], 'Spring Boot': ['FRAMEWORK', 'EM PRODUÇÃO', 3], 'APIs REST': ['ARCHITECTURE', 'USO DIÁRIO', 4], OAuth2: ['AUTH', 'EM PRODUÇÃO', 3],
+  PostgreSQL: ['DATABASE', 'USO DIÁRIO', 4], Supabase: ['DATABASE', 'EM PRODUÇÃO', 4], Redis: ['CACHING', 'EM PRODUÇÃO', 2], Python: ['LANGUAGE', 'SCRIPTS', 3], 'JUnit / Testes': ['TESTING', 'EM PRODUÇÃO', 3],
+  n8n: ['AUTOMATION', 'USO DIÁRIO', 5], Webhooks: ['INTEGRATION', 'USO DIÁRIO', 4], LLMs: ['ARTIFICIAL INTELLIGENCE', 'EM PRODUÇÃO', 4], MCP: ['AI TOOLING', 'EM PRODUÇÃO', 3], RAG: ['AI RETRIEVAL', 'PROTÓTIPO', 2], 'Chatwoot / Typebot': ['CHATBOT', 'EM PRODUÇÃO', 3],
+  Docker: ['CONTAINERS', 'USO DIÁRIO', 4], 'Linux / CLI': ['OPERATING SYSTEM', 'USO DIÁRIO', 3], Bash: ['SHELL', 'INTERMEDIÁRIO', 3], Nginx: ['WEB SERVER', 'EM PRODUÇÃO', 3], 'Oracle Cloud': ['CLOUD', 'EM PRODUÇÃO', 3], 'Git / GitHub': ['VCS', 'USO DIÁRIO', 3],
+  React: ['LIBRARY', 'EM PRODUÇÃO', 3], JavaScript: ['LANGUAGE', 'USO DIÁRIO', 3], 'HTML / CSS': ['MARKUP', 'INTERMEDIÁRIO', 3],
 }
 
 function SkillCard({ skill, index }: { skill: Skill; index: number }) {
@@ -384,10 +395,11 @@ export function Projects() {
   const section = useRef<HTMLElement>(null)
   const sectionInView = useInView(section, { margin: '-25% 0px' })
   useEffect(() => { if (paused || fullscreen || engaged || !sectionInView) return; const timer = window.setInterval(() => move(1), 35000); return () => window.clearInterval(timer) }, [paused, active, fullscreen, engaged, sectionInView])
-  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas em produção que eu construí e mantenho, ao lado de projetos conceituais das minhas áreas de atuação: backend, automação e sistemas embarcados." />
+  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas que eu construí e mantenho em produção, de backend a automação." />
     <Reveal className="project-tilt" delay={.1} scale>
       <Tilt className="" max={2}><article className={`project project--${direction > 0 ? 'next' : 'prev'}`} key={project.title}>
-      <div className="project__head"><div><h3>{project.title}</h3><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project__meta">{project.link && <span className="project__badge"><i />LIVE</span>}<span className="project__number">PROJECT::{project.index}</span></div></div>
+      <div className="project__head"><div><h3>{project.title}</h3><div className="tags">{project.tags.filter((tag) => tag !== project.badge).map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project__meta">{project.link && <span className="project__badge"><i />LIVE</span>}{project.badge && <span className="project__badge project__badge--static">{project.badge}</span>}<span className="project__number">PROJECT::{project.index}</span></div></div>
+      {project.metrics && <dl className="metrics">{project.metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.count !== undefined ? <CountUp to={metric.count} /> : metric.value}</dd></div>)}</dl>}
       <div className="project__body"><div className={`project__image ${project.link && canEmbed ? 'project__image--live' : ''}`} data-cursor-text={project.link && canEmbed ? '' : 'EXPLORE'}>{project.link && canEmbed
         ? <LivePreview src={project.link} title={project.title} onOpen={() => setFullscreen(true)} />
         : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
@@ -495,7 +507,7 @@ export function Experience() {
     }
   }, [])
 
-  return <section id="experience" className="section shell"><SectionHeading index="04" eyebrow="EXPERIENCE" title="MINHA JORNADA" />
+  return <section id="experience" className="section shell"><SectionHeading index="03" eyebrow="EXPERIENCE" title="EXPERIÊNCIA" description="Estágios em ordem do mais recente, com o que eu entreguei em cada um." />
     <Reveal className="journey" delay={.1}>
       <div className="journey__portrait" style={{ background: 'transparent' }} data-cursor-text="JÚLIO">
         <model-viewer 
@@ -513,7 +525,7 @@ export function Experience() {
       </div>
       <div className="timeline">{experiences.map((experience, index) => (
         <Reveal key={experience.role} delay={index * .12}>
-          <article className="timeline-item" style={{ '--tone': experience.tone, '--delay': `${index * 120}ms` } as React.CSSProperties}><i /><div className="timeline__head"><div><h3>{experience.role}</h3><span>{experience.date}</span></div><b>{experience.status}</b></div><h4>{experience.company}</h4><ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul></article>
+          <article className={`timeline-item ${experience.current ? 'timeline-item--current' : ''}`} style={{ '--tone': experience.tone, '--delay': `${index * 120}ms` } as React.CSSProperties}><i /><time className="timeline__date">{experience.date}</time><div className="timeline__head"><div><h3>{experience.role}</h3></div><b>{experience.status}</b></div><h4>{experience.company}</h4><ul>{experience.items.map((item) => <li key={item}>{item}</li>)}</ul>{experience.link && <a className="timeline__link" href={experience.link.href}>{experience.link.label} <b aria-hidden="true">↓</b></a>}</article>
         </Reveal>
       ))}</div>
     </Reveal>
@@ -522,9 +534,9 @@ export function Experience() {
 
 /* ─── Education ──────────────────────────────────────────────────────────── */
 export function Education() {
-  return <section id="education" className="section shell"><SectionHeading index="06" eyebrow="ACADEMIC_LOG" title="FORMAÇÃO ACADÊMICA" />
+  return <section id="education" className="section shell"><SectionHeading index="06" eyebrow="ACADEMIC_LOG" title="FORMAÇÃO" />
     <Reveal delay={.1} scale>
-      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>GRADUAÇÃO EM ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA · ASA NORTE</p><div className="education-card__line"><span>Cursando o 8º semestre</span><span>PREVISÃO DE CONCLUSÃO: JULHO/2027</span></div><div className="education-progress"><i /></div><small>ACADEMIC.PROGRESS / 08_OF_10_SEMESTERS</small></article>
+      <article className="education-card"><div className="education-card__meta"><span>// 2023 — 2027</span><b>STATUS: EM_ANDAMENTO</b></div><h3>ENGENHARIA DA COMPUTAÇÃO</h3><p>UNICEUB — CENTRO UNIVERSITÁRIO DE BRASÍLIA</p><div className="education-card__line"><span>Formatura prevista</span><span>JULHO/2027</span></div></article>
     </Reveal>
   </section>
 }
@@ -581,13 +593,13 @@ function ContactForm() {
   const enviando = state === 'sending'
 
   return <form className="contact-form" onSubmit={submit} noValidate={false}>
-    <h3>SEND MESSAGE</h3>
+    <h3>ENVIAR MENSAGEM</h3>
     <label><span>[ NOME ]</span><input name="name" required disabled={enviando} /></label>
-    <label><span>[ EMAIL_ADDRESS ]</span><input type="email" name="email" required disabled={enviando} /></label>
-    <label><span>[ DATA_PAYLOAD ]</span><textarea name="message" rows={6} required disabled={enviando} /></label>
+    <label><span>[ E-MAIL ]</span><input type="email" name="email" required disabled={enviando} /></label>
+    <label><span>[ MENSAGEM ]</span><textarea name="message" rows={6} required disabled={enviando} /></label>
     <input className="contact-form__trap" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
     <button type="submit" disabled={enviando}>
-      {enviando ? '[ ENVIANDO... ]' : '[ SEND MESSAGE ]'} <ArrowIcon size={14} />
+      {enviando ? '[ ENVIANDO... ]' : '[ ENVIAR ]'} <ArrowIcon size={14} />
     </button>
     <p className={`contact-form__status is-${state}`} role="status" aria-live="polite">
       {state === 'sent' && 'Mensagem enviada. Respondo assim que puder.'}
@@ -597,12 +609,12 @@ function ContactForm() {
 }
 
 export function Contact() {
-  return <section id="contact" className="section shell"><SectionHeading index="06" eyebrow="GET IN TOUCH" title="CONTACT ME" />
+  return <section id="contact" className="section shell"><SectionHeading index="07" eyebrow="GET IN TOUCH" title="CONTATO" />
     <Reveal className="contact-grid" delay={.1}>
-      <Reveal className="contact-copy" direction="left" delay={.15}><h3>Let's start a conversation</h3><p>Have a project in mind, an opportunity or want to talk about backend, automation and technology? I'm available to build something relevant.</p>
-        <a href="mailto:jc.nizuu@gmail.com"><i><MailIcon /></i><span><small>Email</small>jc.nizuu@gmail.com</span></a>
+      <Reveal className="contact-copy" direction="left" delay={.15}><h3>Vamos conversar</h3><p>Tem uma vaga júnior ou trainee, um projeto ou quer falar sobre backend, automação e IA aplicada? Respondo por e-mail, LinkedIn ou telefone.</p>
+        <a href="mailto:jc.nizuu@gmail.com"><i><MailIcon /></i><span><small>E-mail</small>jc.nizuu@gmail.com</span></a>
         <a href="tel:+5561985695532"><i><PhoneIcon /></i><span><small>Telefone</small>+55 (61) 98569-5532</span></a>
-        <div className="contact-social"><span>CONNECT</span><a href="https://github.com/Juli0cso" target="_blank"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank"><LinkedinIcon /></a></div>
+        <div className="contact-social"><span>REDES</span><a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank" rel="noreferrer"><LinkedinIcon /></a></div>
       </Reveal>
       <Reveal direction="right" delay={.25} scale>
         <ContactForm />

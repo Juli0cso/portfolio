@@ -14,6 +14,13 @@ const tracks: Track[] = [
   { artist: 'CHILDISH GAMBINO', title: 'Redbone', duration: '5:26' },
 ]
 
+/* ─── Navegação ────────────────────────────────────────────────────────────
+   Uma lista só para o menu do topo, a busca (CTRL K) e o rodapé. */
+export const NAV_LINKS: [string, string][] = [
+  ['SKILLS', '#skills'], ['PROJETOS', '#projects'], ['EXPERIÊNCIA', '#experience'],
+  ['EVENTOS', '#eventos'], ['CERTIFICADOS', '#certificates'], ['CONTATO', '#contact'],
+]
+
 /* ─── Theme picker ───────────────────────────────────────────────────────── */
 function ThemePicker() {
   const [theme, setTheme] = useState('light')
@@ -28,13 +35,12 @@ function ThemePicker() {
   return <button className="sound-btn" title={`Tema: ${theme}`} aria-label="Alterar tema" onClick={() => choose(next)}>{icon}</button>
 }
 
-/* ─── YASH_OS Terminal ───────────────────────────────────────────────────── */
-function YashTerminal({ open, close }: { open: boolean; close: () => void }) {
+/* ─── JC_OS Terminal ───────────────────────────────────────────────────── */
+function JcTerminal({ open, close }: { open: boolean; close: () => void }) {
   const [input, setInput] = useState('')
   const [lines, setLines] = useState<{ type: string; text: string }[]>([
-    { type: 'sys', text: 'YASH_OS Terminal [Version 1.0.0]' },
-    { type: 'sys', text: '(c) Yashwanth Patam. All rights reserved.' },
-    { type: 'sys', text: 'Type "help" for a list of available commands.' },
+    { type: 'sys', text: 'JC_OS Terminal [versão 2.0]' },
+    { type: 'sys', text: 'Digite "help" para ver os comandos.' },
   ])
   const endRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -44,35 +50,41 @@ function YashTerminal({ open, close }: { open: boolean; close: () => void }) {
 
   const commands: Record<string, () => { type: string; text: string }[]> = {
     help: () => [
-      { type: 'output', text: 'Available commands:' },
-      { type: 'output', text: '  whoami    — Show user info' },
-      { type: 'output', text: '  skills    — List technical skills' },
-      { type: 'output', text: '  projects  — Show featured projects' },
-      { type: 'output', text: '  contact   — Get contact info' },
+      { type: 'output', text: 'Comandos disponíveis:' },
+      { type: 'output', text: '  whoami    — quem sou eu' },
+      { type: 'output', text: '  skills    — stack técnica' },
+      { type: 'output', text: '  projects  — projetos em destaque' },
+      { type: 'output', text: '  events    — eventos' },
+      { type: 'output', text: '  contact   — contato' },
       { type: 'output', text: '  zoro      — ???' },
-      { type: 'output', text: '  clear     — Clear terminal' },
+      { type: 'output', text: '  clear     — limpar o terminal' },
     ],
     whoami: () => [
       { type: 'output', text: 'juliocso / Júlio César Sousa Oliveira' },
-      { type: 'output', text: 'Role: Backend Developer' },
-      { type: 'output', text: 'Location: Brasília, DF' },
-      { type: 'output', text: 'Status: Available for hire' },
+      { type: 'output', text: 'Cargo: Backend Java Developer (júnior / trainee)' },
+      { type: 'output', text: 'Formação: Engenharia da Computação, formatura em jul/2027' },
+      { type: 'output', text: 'Local: Brasília, DF' },
+      { type: 'output', text: 'Status: disponível para vagas júnior e trainee' },
     ],
     skills: () => [
-      { type: 'output', text: 'Core: Java · Spring Boot · APIs REST' },
-      { type: 'output', text: 'DB  : MySQL · MongoDB · Redis' },
-      { type: 'output', text: 'DevOps: Docker · GitHub · Linux' },
-      { type: 'output', text: 'Extras: n8n · Firebase · React' },
+      { type: 'output', text: 'Backend : Java · Spring Boot · APIs REST · OAuth2' },
+      { type: 'output', text: 'Dados   : PostgreSQL · Supabase · Redis' },
+      { type: 'output', text: 'Automação: n8n · Webhooks · LLMs · MCP' },
+      { type: 'output', text: 'Infra   : Docker · Linux · Nginx · Oracle Cloud' },
     ],
     projects: () => [
-      { type: 'output', text: '[01] API RESTful com Spring Boot' },
-      { type: 'output', text: '[02] Automação Corporativa com n8n' },
-      { type: 'output', text: '[03] Robótica e IoT com ESP32' },
+      { type: 'output', text: '[01] Clube da Economia — Spring Boot + PostgreSQL, em produção' },
+      { type: 'output', text: '[02] Pipeline de coleta com n8n' },
+      { type: 'output', text: '[03] Chatbot de atendimento com IA (profissional)' },
+    ],
+    events: () => [
+      { type: 'output', text: 'ExpoJud 2026 — Brasília, 6 a 8 de outubro' },
+      { type: 'output', text: 'Apresentei o Lume, plataforma de IA jurídica da DPDF' },
     ],
     contact: () => [
       { type: 'output', text: 'EMAIL  : jc.nizuu@gmail.com' },
-      { type: 'output', text: 'GITHUB : github.com/Juliocso' },
-      { type: 'output', text: 'LINKEDIN: linkedin.com/in/juliocso' },
+      { type: 'output', text: 'GITHUB : github.com/Juli0cso' },
+      { type: 'output', text: 'LINKEDIN: linkedin.com/in/juli0cso' },
     ],
     zoro: () => [
       { type: 'ascii', text: '' },
@@ -88,7 +100,7 @@ function YashTerminal({ open, close }: { open: boolean; close: () => void }) {
     if (!cmd) return
     const newLine = { type: 'cmd', text: `> ${cmd}` }
     if (cmd === 'clear') { setLines([newLine, ...commands.clear()]); setInput(''); return }
-    const result = commands[cmd] ? commands[cmd]() : [{ type: 'error', text: `command not found: ${cmd}. Type "help" for a list.` }]
+    const result = commands[cmd] ? commands[cmd]() : [{ type: 'error', text: `comando não encontrado: ${cmd}. Digite "help".` }]
     setLines(prev => [...prev, newLine, ...result])
     setInput('')
   }
@@ -97,11 +109,9 @@ function YashTerminal({ open, close }: { open: boolean; close: () => void }) {
   return <div className="yash-terminal" onClick={(e) => { if (e.target === e.currentTarget) close() }}>
     <div className="yash-terminal__window">
       <div className="yash-terminal__bar">
-        <span>YASH_OS / TERMINAL</span>
+        <span>JC_OS / TERMINAL</span>
         <div className="yash-terminal__controls">
-          <button aria-label="minimize">−</button>
-          <button aria-label="maximize">□</button>
-          <button aria-label="close" onClick={close}>×</button>
+          <button aria-label="Fechar terminal" onClick={close}>×</button>
         </div>
       </div>
       <div className="yash-terminal__body" onClick={() => inputRef.current?.focus()}>
@@ -123,7 +133,7 @@ function YashTerminal({ open, close }: { open: boolean; close: () => void }) {
 /* ─── Command palette (CTRL+K navigation) ───────────────────────────────── */
 function CommandPalette({ open, close }: { open: boolean; close: () => void }) {
   const [query, setQuery] = useState('')
-  const links = [['SKILLS', '#skills'], ['PROJETOS', '#projects'], ['EXPERIÊNCIA', '#experience'], ['FORMAÇÃO', '#education'], ['CERTIFICADOS', '#certificates'], ['CONTATO', '#contact']]
+  const links = NAV_LINKS.map(([name, href]) => [name, href]).concat([['FORMAÇÃO', '#education']])
   if (!open) return null
   const filtered = links.filter(([name]) => name.includes(query.toUpperCase()))
   return <div className="terminal-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) close() }}><div className="terminal-panel">
@@ -134,7 +144,7 @@ function CommandPalette({ open, close }: { open: boolean; close: () => void }) {
   </div></div>
 }
 
-/* ─── Mini player YASHAMP v1.0 ───────────────────────────────────────────── */
+/* ─── Mini player JCAMP v1.0 ───────────────────────────────────────────── */
 function MiniPlayer({ open, close }: { open: boolean; close: () => void }) {
   const [trackIndex, setTrackIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -165,7 +175,7 @@ function MiniPlayer({ open, close }: { open: boolean; close: () => void }) {
   const elSec = String(elapsed % 60).padStart(2, '0')
 
   return <div className="mini-player">
-    <div className="mini-player__head"><span>♫ YASHAMP V1.0</span><button onClick={close}>×</button></div>
+    <div className="mini-player__head"><span>♫ JCAMP V1.0</span><button onClick={close}>×</button></div>
     <div className="mini-player__display">
       <small>{track.artist}</small>
       <strong>{track.title}</strong>
@@ -187,7 +197,7 @@ function MiniPlayer({ open, close }: { open: boolean; close: () => void }) {
 /* ─── Header ─────────────────────────────────────────────────────────────── */
 export function Header() {
   const [cmdPalette, setCmdPalette] = useState(false)
-  const [yashTerminal, setYashTerminal] = useState(false)
+  const [terminal, setTerminal] = useState(false)
   /* framer já corre o listener de scroll numa única fila interna, batida por
      rAF — dispensa o addEventListener('scroll', ...) manual que rodava fora
      de sincronia com o resto das animações da página. */
@@ -201,7 +211,7 @@ export function Header() {
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setCmdPalette(true) }
-      if (event.key === 'Escape') { setCmdPalette(false); setYashTerminal(false) }
+      if (event.key === 'Escape') { setCmdPalette(false); setTerminal(false) }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -209,39 +219,45 @@ export function Header() {
 
   return <><header className={`header ${scrolled ? 'header--scrolled' : ''}`}><div className="header__inner">
     <a className="brand" href="#home"><b>JC</b><span>DEVELOPER PORTFOLIO</span></a>
+    <nav className="header__nav" aria-label="Seções">{NAV_LINKS.map(([name, href]) => <a href={href} key={href}>{name}</a>)}</nav>
     <div className="header__tools">
-      <button className="sound-btn" onClick={() => setPlayer(!player)} title="Music Player">♫</button>
-      <button className="terminal-trigger" onClick={() => setCmdPalette(true)}><span>⌕</span><i>TERMINAL...</i><kbd>CTRL K</kbd></button>
-      <a className="header__resume magnetic glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank">RESUME</a>
+      <button className="sound-btn" onClick={() => setPlayer(!player)} title="Player de música" aria-label="Abrir player de música">♫</button>
+      <button className="terminal-trigger" onClick={() => setCmdPalette(true)} aria-label="Abrir busca de seções"><span>⌕</span><i>BUSCAR...</i><kbd>CTRL K</kbd></button>
+      <a className="header__resume magnetic glitch-click" href="/curriculo-julio-cesar.pdf" target="_blank" rel="noopener" download="curriculo-julio-cesar.pdf">CURRÍCULO</a>
       <ThemePicker />
-      <button className="menu yash-os-btn" aria-label="Abrir YASH_OS" onClick={() => setYashTerminal(true)} title="YASH_OS Terminal">⊟</button>
+      <button className="menu yash-os-btn" aria-label="Abrir terminal JC_OS" onClick={() => setTerminal(true)} title="Terminal JC_OS">⊟</button>
     </div>
   </div></header>
     <CommandPalette open={cmdPalette} close={() => setCmdPalette(false)} />
-    <YashTerminal open={yashTerminal} close={() => setYashTerminal(false)} />
+    <JcTerminal open={terminal} close={() => setTerminal(false)} />
     <MiniPlayer open={player} close={() => setPlayer(false)} />
   </>
 }
 
 /* ─── Assistant rail (ASK ZORO) ─────────────────────────────────────────── */
-const zoroReplies: Record<string, string> = {
-  projects: '"Nothing happened." — But actually: API REST, n8n automation, IoT with ESP32. Check the projects section ↑',
-  stack: 'Java · Spring Boot · MySQL · MongoDB · Redis · React · Docker · n8n · Linux. The basics of power.',
-  work: '"I don\'t know what he\'s after... but he burns with ambition." — Yes, open to work. Check status above.',
-  zoro: '"When I decided to follow my dream, I had already discarded my life." — I am ZORO, the AI guardian of this portfolio.',
-}
+/* Base do Zoro: respostas fixas, escritas a partir dos mesmos fatos do
+   currículo. Nada aqui pode afirmar algo que o currículo não sustente. */
+const zoroReplies: { keys: string[]; text: string }[] = [
+  { keys: ['projeto', 'project'], text: 'Três destaques: o Clube da Economia (API em Java 17 + Spring Boot, PostgreSQL, 37 testes, em produção desde jun/2026), o pipeline de coleta em n8n que alimenta o Clube e um chatbot de atendimento com IA (Chatwoot + Typebot + LLM). Veja a seção de projetos ↑' },
+  { keys: ['stack', 'tecnologia', 'skill'], text: 'Backend: Java, Spring Boot, APIs REST, OAuth2, PostgreSQL/Supabase, Redis. Automação e IA: n8n, webhooks, LLMs, MCP. Infra: Docker, Linux, Nginx, Oracle Cloud.' },
+  { keys: ['expojud', 'lume', 'evento'], text: 'Em outubro de 2026 o Júlio representou a Defensoria Pública do DF na ExpoJud, em Brasília, e apresentou o Lume nos três dias. O Lume é a plataforma de IA jurídica da Defensoria; a parte dele foi o resumo de processos em fila, feito em dupla.' },
+  { keys: ['experi', 'estágio', 'estagio', 'dpdf', 'defensoria'], text: 'Hoje estagia na Defensoria Pública do DF (desde fev/2026): desenvolveu em Java o Nebula, que reduziu o cadastro de atendimentos de ~30 para até 10 minutos, e integrações com n8n, WhatsApp e LLMs. Antes: TST (suporte e redes) e B2G (robôs de lance em licitações, em Python e Java).' },
+  { keys: ['vaga', 'trabalho', 'work', 'contrat', 'disponível', 'disponivel'], text: 'Sim! Busca vaga júnior ou trainee em backend Java, automação e integrações. Formatura em julho de 2027. Aceita presencial em Brasília, híbrido ou remoto.' },
+  { keys: ['contato', 'email', 'e-mail', 'contact'], text: 'E-mail: jc.nizuu@gmail.com · LinkedIn: linkedin.com/in/juli0cso · ou o formulário na seção de contato ↓' },
+  { keys: ['zoro', 'quem é você', 'quem e voce'], text: '"Quando decidi seguir meu sonho, já tinha deixado minha vida para trás." Sou o ZORO, o guardião deste portfólio. Pergunte sobre projetos, stack, experiência, ExpoJud ou vagas.' },
+]
 const zoroQuickReplies = [
-  { label: 'Tell me about your projects.', key: 'projects' },
-  { label: 'What\'s your tech stack?', key: 'stack' },
-  { label: 'Are you open to work?', key: 'work' },
-  { label: 'Who are you, Zoro?', key: 'zoro' },
+  { label: 'Quais são seus projetos?' },
+  { label: 'Qual é a sua stack?' },
+  { label: 'O que foi a ExpoJud?' },
+  { label: 'Está aberto a vagas?' },
 ]
 
 export function AssistantRail() {
   const [open, setOpen] = useState(false)
   const [atTop, setAtTop] = useState(true)
   const [input, setInput] = useState('')
-  const [messages, setMessages] = useState([{ from: 'ai', text: 'INITIATING SYSTEM... Hello! I am ZORO, your AI Assistant. How can I help you today?' }])
+  const [messages, setMessages] = useState([{ from: 'ai', text: 'Olá! Sou o ZORO, assistente deste portfólio. Pergunte sobre projetos, stack, experiência, ExpoJud ou vagas.' }])
   const messagesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -258,24 +274,23 @@ export function AssistantRail() {
   const send = (text?: string) => {
     const value = (text ?? input).trim(); if (!value) return
     const normalized = value.toLowerCase()
-    const answer = Object.keys(zoroReplies).find(k => normalized.includes(k))
-      ? zoroReplies[Object.keys(zoroReplies).find(k => normalized.includes(k))!]
-      : 'ZORO_SYS> Command not recognized. Try asking about projects, stack, or work availability.'
+    const answer = zoroReplies.find((reply) => reply.keys.some((key) => normalized.includes(key)))?.text
+      ?? 'Não entendi. Pergunte sobre projetos, stack, experiência, ExpoJud ou vagas.'
     setMessages(curr => [...curr, { from: 'user', text: value }, { from: 'ai', text: answer }])
     setInput('')
   }
 
   return <aside className={`assistant-rail ${open ? 'assistant-rail--open' : ''}`}>
-    {atTop && <button className="assistant-teaser" onClick={() => setOpen(true)}>INTERACT WITH ZORO <b>→</b></button>}
+    {atTop && <button className="assistant-teaser" onClick={() => setOpen(true)}>FALE COM O ZORO <b>→</b></button>}
     <button className="assistant-tab" onClick={() => setOpen(!open)}><span>⚔</span>ASK ZORO</button>
     {open && <div className="assistant-panel">
       <header>
         <div><b>ZORO_SYS</b><small>STATUS::ONLINE</small></div>
-        <button onClick={() => setOpen(false)}>×</button>
+        <button onClick={() => setOpen(false)} aria-label="Fechar assistente">×</button>
       </header>
       <div className="assistant-messages" ref={messagesRef}>{messages.map((msg, i) => <p className={msg.from} key={i}>{msg.from === 'ai' && <span className="zoro-prefix">ZORO_SYS&gt; </span>}{msg.text}</p>)}</div>
-      <div className="zoro-quick-replies">{zoroQuickReplies.map(qr => <button key={qr.key} onClick={() => send(qr.label)}>{qr.label}</button>)}</div>
-      <label><span>›</span><input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send() }} placeholder="EXECUTE COMMAND..." /><button onClick={() => send()}>SEND</button></label>
+      <div className="zoro-quick-replies">{zoroQuickReplies.map(qr => <button key={qr.label} onClick={() => send(qr.label)}>{qr.label}</button>)}</div>
+      <label><span>›</span><input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') send() }} placeholder="PERGUNTE ALGO..." /><button onClick={() => send()}>ENVIAR</button></label>
     </div>}
   </aside>
 }
@@ -363,7 +378,7 @@ export function Divider() {
 /* ─── Footer ─────────────────────────────────────────────────────────────── */
 export function Footer() {
   return <footer className="footer"><div className="shell footer__top"><div className="brand"><b>JC</b><span>DEVELOPER PORTFOLIO</span></div>
-    <nav><a href="#home">HOME</a><a href="#projects">PROJETOS</a><a href="#skills">SKILLS</a><a href="#certificates">CERTIFICADOS</a><a href="#contact">CONTATO</a></nav>
-    <div className="footer__social"><a href="https://github.com/Juli0cso" target="_blank" aria-label="GitHub"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank" aria-label="LinkedIn"><LinkedinIcon /></a></div>
+    <nav aria-label="Rodapé"><a href="#home">INÍCIO</a>{NAV_LINKS.map(([name, href]) => <a href={href} key={href}>{name}</a>)}</nav>
+    <div className="footer__social"><a href="https://github.com/Juli0cso" target="_blank" rel="noreferrer" aria-label="GitHub"><GithubIcon /></a><a href="https://www.linkedin.com/in/juli0cso/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedinIcon /></a></div>
   </div><div className="shell footer__bottom">© {new Date().getFullYear()} JÚLIO CÉSAR SOUSA OLIVEIRA. TODOS OS DIREITOS RESERVADOS.</div></footer>
 }
