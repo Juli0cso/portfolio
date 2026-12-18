@@ -399,7 +399,7 @@ export function Projects() {
   const section = useRef<HTMLElement>(null)
   const sectionInView = useInView(section, { margin: '-25% 0px' })
   useEffect(() => { if (paused || fullscreen || engaged || !sectionInView) return; const timer = window.setInterval(() => move(1), 35000); return () => window.clearInterval(timer) }, [paused, active, fullscreen, engaged, sectionInView])
-  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas que eu construí e mantenho em produção, de backend a automação." />
+  return <section ref={section} id="projects" className="section shell" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}><SectionHeading index="02" eyebrow="PORTFOLIO" title="PROJETOS EM DESTAQUE" description="Sistemas que eu construí ou dos quais fiz parte, de backend a automação e IA." />
     <Reveal className="project-tilt" delay={.1} scale>
       <Tilt className="" max={2}><article className={`project project--${direction > 0 ? 'next' : 'prev'}`} key={project.title}>
       <div className="project__head"><div><h3>{project.title}</h3><div className="tags">{project.tags.filter((tag) => tag !== project.badge).map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className="project__meta">{project.link && <span className="project__badge"><i />LIVE</span>}{project.badge && <span className="project__badge project__badge--static">{project.badge}</span>}<span className="project__number">PROJECT::{project.index}</span></div></div>
@@ -408,10 +408,12 @@ export function Projects() {
         ? <LivePreview src={project.link} title={project.title} onOpen={() => setFullscreen(true)} />
         : <img src={project.image} alt={`Prévia do projeto ${project.title}`} loading="lazy" decoding="async" />}</div><div className="project__copy"><p>{project.description}</p><h4>SYSTEM HIGHLIGHTS</h4><ul>{project.highlights.map((item) => <li key={item}><b>#</b>{item}</li>)}</ul>
         {/* Sem site ao vivo, o código passa a ser a ação principal do card. */}
-        {(project.link || project.codeSnippets?.length) && <div className="project__live">
+        {(project.link || project.codeSnippets?.length || project.extraLinks?.length) && <div className="project__live">
           {project.link && <button className="project__live-cta" onClick={() => setFullscreen(true)} data-cursor-text="FULL">{project.linkLabel ?? 'TELA CHEIA'} <b>⤢</b></button>}
           {project.codeSnippets?.length ? <button className={project.link ? 'project__live-alt' : 'project__live-cta'} onClick={() => setShowCode(true)} data-cursor-text="CODE">{project.link ? 'CÓDIGO' : 'VER CÓDIGO'} <b>{'{ }'}</b></button> : null}
-          {project.extraLinks?.map((extra) => <a className="project__live-alt" href={extra.href} target="_blank" rel="noreferrer noopener" key={extra.href}>{extra.label}</a>)}
+          {project.extraLinks?.map((extra) => extra.href.startsWith('#')
+            ? <a className="project__live-alt" href={extra.href} key={extra.href}>{extra.label}</a>
+            : <a className="project__live-alt" href={extra.href} target="_blank" rel="noreferrer noopener" key={extra.href}>{extra.label}</a>)}
         </div>}
       </div></div>
       <div className="project__controls"><span>{String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><div><button aria-label="Projeto anterior" onClick={() => pick(-1)}>←</button><button aria-label="Próximo projeto" onClick={() => pick(1)}>→</button></div></div>

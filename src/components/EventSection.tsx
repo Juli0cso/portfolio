@@ -139,16 +139,24 @@ export function EventSection({ event, index }: { event: PortfolioEvent; index: s
 
     <motion.article className="lume" {...enter(0)}>
       <header className="lume__head">
-        <div>
-          <span className="lume__kicker">PRODUTO APRESENTADO</span>
-          <h3>{event.product.name}</h3>
+        <div className="lume__intro">
+          <span className="lume__kicker">PRODUTO APRESENTADO · IA JURÍDICA · DPDF</span>
+          <h3>{event.product.name}<i aria-hidden="true">.</i></h3>
           <p>{event.product.description}</p>
+          <div className="tags lume__tags">{event.product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
         </div>
-        <span className="lume__mine"><i aria-hidden="true" />{event.product.contribution}</span>
+        <motion.aside className="lume__mine" {...enter(.12)}>
+          <span className="lume__mine-label"><i aria-hidden="true" />MINHA PARTE</span>
+          <ol>{event.product.contributions.map((item, i) => <li key={item.title}>
+            <b>{String(i + 1).padStart(2, '0')}</b>
+            <div><strong>{item.title}</strong><p>{item.text}</p></div>
+          </li>)}</ol>
+        </motion.aside>
       </header>
+      <span className="lume__modules-label">MÓDULOS DA PLATAFORMA</span>
       <ul className="lume__modules">
         {event.product.modules.map((module, i) => <motion.li key={module.name} {...enter(.08 + i * .06)}>
-          <span className="lume__icon" aria-hidden="true">{module.icon}</span>
+          <span className="lume__module-top"><span className="lume__icon" aria-hidden="true">{module.icon}</span><em>MÓDULO {String(i + 1).padStart(2, '0')}</em></span>
           <strong>{module.name}</strong>
           <span>{module.description}</span>
         </motion.li>)}

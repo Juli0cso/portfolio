@@ -23,7 +23,7 @@ export type PortfolioEvent = {
   stats: { value: string; label: string; count?: number; prefix?: string; suffix?: string }[]
   hero: EventPhoto
   photos: EventPhoto[]
-  product: { name: string; description: string; contribution: string; modules: EventModule[] }
+  product: { name: string; description: string; tags: string[]; contributions: { title: string; text: string }[]; modules: EventModule[] }
   companies: string[]
 }
 
@@ -70,7 +70,11 @@ export const expojud: PortfolioEvent = {
   product: {
     name: 'Lume',
     description: 'Plataforma web de IA jurídica da Defensoria Pública do DF, feita para apoiar os defensores públicos.',
-    contribution: 'Minha parte: resumo de processos em fila',
+    tags: ['IA GENERATIVA', 'LLM', 'APIS REST', 'PLATAFORMA WEB'],
+    contributions: [
+      { title: 'Resumo de processos em fila', text: 'Os processos entram numa fila e cada um recebe um resumo gerado por IA, sem o defensor precisar esperar na tela.' },
+      { title: 'Integrações com APIs', text: 'Conexões que trazem os dados do processo, como partes e movimentações, até a IA.' },
+    ],
     modules: [
       { name: 'Minuta', icon: '✎', description: 'Apoio na elaboração de documentos.' },
       { name: 'Chat Processos', icon: '⌕', description: 'Conversa com a IA no contexto do processo: resumo, partes e movimentações.' },

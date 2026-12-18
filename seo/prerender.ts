@@ -57,7 +57,7 @@ ${list(experience.items)}</article>`).join('\n')}</section>
 ${expojud.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('\n')}
 ${list(expojud.stats.map((stat) => `${stat.value} ${stat.label}`))}
 <h3>${esc(expojud.product.name)}</h3>
-<p>${esc(expojud.product.description)} ${esc(expojud.product.contribution)}.</p>
+<p>${esc(expojud.product.description)} Minha parte: ${esc(expojud.product.contributions.map((item) => item.title.toLowerCase()).join(' e '))}.</p>
 ${list(expojud.product.modules.map((module) => `${module.name}: ${module.description}`))}</section>
 
 <section id="certificates"><h2>Certificados</h2>

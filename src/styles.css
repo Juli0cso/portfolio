@@ -961,3 +961,28 @@ button.project__live-cta { cursor: none; }
 /* Botões do topo um pouco maiores */
 .hero__actions .btn { min-width: 190px; height: 56px; font-size: 12px; }
 @media (max-width: 560px) { .hero__actions .btn { min-width: 0; height: 52px; font-size: 10px; } }
+
+/* ===== Lume: card do produto com "minha parte" em destaque ===== */
+.lume { position: relative; padding: clamp(24px, 3vw, 40px); overflow: hidden; }
+.lume::before { content: "LUME"; position: absolute; right: -10px; bottom: -34px; color: transparent; -webkit-text-stroke: 1px var(--border); font: 900 clamp(90px, 14vw, 190px)/1 var(--sans); letter-spacing: -.06em; pointer-events: none; }
+.lume__head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-bottom: 34px; }
+.lume__head h3 { margin: 14px 0 12px; font-size: clamp(44px, 5.4vw, 76px); }
+.lume__head h3 i { color: var(--red); font-style: normal; }
+.lume__head p { font-size: 16px; }
+.lume__tags { margin-top: 18px; }
+.lume__mine { display: block; max-width: none; padding: 22px 22px 8px; border: 2px solid var(--red); border-top-width: 6px; background: var(--primary); color: var(--accent); box-shadow: 6px 6px 0 var(--red); text-transform: none; letter-spacing: 0; font: inherit; }
+.lume__mine-label { display: inline-flex; align-items: center; gap: 9px; color: var(--red); font: 700 11px/1 var(--mono); letter-spacing: .16em; }
+.lume__mine-label i { width: 8px; height: 8px; background: var(--red); border-radius: 50%; animation: current-ring-dot 1.8s ease-in-out infinite; }
+@keyframes current-ring-dot { 50% { opacity: .35; } }
+.lume__mine ol { margin: 16px 0 0; padding: 0; list-style: none; }
+.lume__mine li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.lume__mine li b { color: var(--red); font: 800 13px/1.4 var(--mono); }
+.lume__mine strong { display: block; font: 800 17px/1.25 var(--sans); letter-spacing: -.02em; }
+.lume__mine p { margin: 6px 0 0; color: var(--light); font: 400 14px/1.55 var(--sans); }
+.lume__modules-label { display: block; margin-bottom: 14px; color: var(--muted); font: 600 10px/1 var(--mono); letter-spacing: .16em; }
+.lume__modules { position: relative; }
+.lume__modules li { padding: 22px; }
+.lume__module-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.lume__module-top em { color: var(--muted); font: 600 10px/1 var(--mono); font-style: normal; letter-spacing: .14em; }
+@media (max-width: 900px) { .lume__head { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lume__mine-label i { animation: none; } }
